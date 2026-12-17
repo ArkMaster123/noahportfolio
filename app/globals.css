@@ -267,3 +267,54 @@ svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
+
+/* ---- Supper club tokens (source of truth: DESIGN.md) ---- */
+@theme inline {
+  --color-cloth: oklch(0.985 0.004 95);
+  --color-linen: oklch(0.955 0.008 75);
+  --color-char: oklch(0.21 0.012 30);
+  --color-smoke: oklch(0.44 0.012 30);
+  --color-rule: oklch(0.82 0.01 60);
+  --color-tomato: oklch(0.53 0.19 31);
+  --color-tomato-deep: oklch(0.47 0.18 31);
+  --color-wine: oklch(0.24 0.06 18);
+  --color-wine-deep: oklch(0.2 0.05 18);
+  --color-candle: oklch(0.95 0.015 80);
+  --color-ember: oklch(0.76 0.13 45);
+  --color-basil: oklch(0.5 0.11 145);
+  --color-saffron: oklch(0.78 0.14 80);
+}
+:root {
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.sc { font-family: var(--font-schibsted), "Helvetica Neue", Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+.sc h1, .sc h2, .sc h3, .sc h4 { text-transform: none; letter-spacing: normal; }
+.f-display { font-family: var(--font-fraunces), Georgia, serif; font-optical-sizing: auto; font-weight: 560; font-variation-settings: "SOFT" 60; }
+@media (prefers-reduced-motion: no-preference) { .hero-pending [data-intro] { opacity: 0; } }
+.f-ticket { font-family: var(--font-courier), "Courier New", monospace; }
+.caps { text-transform: uppercase; letter-spacing: 0.06em; }
+.leader { flex: 1 1 auto; min-width: 1.5rem; border-bottom: 1px dotted currentColor; opacity: 0.45; transform: translateY(-0.3em); }
+.sc :focus-visible { outline: 2px solid var(--color-tomato); outline-offset: 3px; border-radius: 2px; }
+.sc .on-evening :focus-visible { outline-color: var(--color-ember); }
+@layer components {
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 1.4rem;
+  border-radius: 999px; font-weight: 600; font-size: 16px;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--color-tomato); color: var(--color-cloth); }
+.btn-primary:hover { background: var(--color-tomato-deep); }
+.btn-secondary { box-shadow: inset 0 0 0 1px currentColor; }
+.btn-secondary:hover { background: var(--color-char); color: var(--color-cloth); }
+.on-evening .btn-primary { background: var(--color-ember); color: var(--color-wine); }
+.on-evening .btn-primary:hover { background: var(--color-candle); }
+.on-evening .btn-secondary:hover { background: var(--color-candle); color: var(--color-wine); }
+.link { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color var(--dur-fast) var(--ease-out); }
+.link:hover { color: var(--color-tomato); }
+.on-evening .link:hover { color: var(--color-ember); }
+}
+.sc section { scroll-margin-top: 4rem; }

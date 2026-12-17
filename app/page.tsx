@@ -1,29 +1,32 @@
-import Header from "@/components/header"
-import HeroSection from "@/components/hero-section"
-import MissionSection from "@/components/mission-section"
-import ExperienceSection from "@/components/experience-section"
-import AchievementsSection from "@/components/achievements-section"
-import ServicesSection from "@/components/services-section"
-import SpeakingSection from "@/components/speaking-section"
-import SocialSection from "@/components/social-section"
-import Footer from "@/components/footer"
-import ScrollProgress from "@/components/scroll-progress"
+import Header from "@/components/supper/header"
+import Hero from "@/components/supper/hero"
+import Menu from "@/components/supper/menu"
+import Host from "@/components/supper/host"
+import Seating from "@/components/supper/seating"
+import Career from "@/components/supper/career"
+import Specials from "@/components/supper/specials"
+import Carte from "@/components/supper/carte"
+import Spots from "@/components/supper/spots"
+import Reserve from "@/components/supper/reserve"
 
 export default function Home() {
   return (
-    <main className="site relative bg-paper text-ink">
-      <ScrollProgress />
+    <div className="sc bg-cloth text-char">
+      <a href="#menu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-cloth focus:p-3">
+        Skip to the menu
+      </a>
       <Header />
-      <HeroSection />
-      <div className="relative z-10">
-        <SpeakingSection />
-        <MissionSection />
-        <ExperienceSection />
-        <AchievementsSection />
-        <ServicesSection />
-        <SocialSection />
-        <Footer />
-      </div>
-    </main>
+      <main>
+        <Hero />
+        <Menu />
+        <Host />
+        <Seating />
+        <Career />
+        <Specials />
+        <Carte />
+        <Spots />
+      </main>
+      <Reserve />
+    </div>
   )
 }

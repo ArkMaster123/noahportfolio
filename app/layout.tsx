@@ -1,10 +1,9 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { Roboto, Libre_Baskerville, Alex_Brush, Oswald, Instrument_Serif, Inter_Tight, JetBrains_Mono } from "next/font/google"
+import { Roboto, Libre_Baskerville, Alex_Brush, Oswald, Instrument_Serif, Inter_Tight, JetBrains_Mono, Fraunces, Schibsted_Grotesk, Courier_Prime } from "next/font/google"
 import DevEditor from "@/components/dev-editor"
 import SmoothScroll from "@/components/smooth-scroll"
-import Preloader from "@/components/preloader"
 import "./globals.css"
 
 const roboto = Roboto({
@@ -53,6 +52,26 @@ const interTight = Inter_Tight({
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
+  display: "swap",
+})
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  axes: ["opsz", "SOFT"],
+  variable: "--font-fraunces",
+  display: "swap",
+})
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-schibsted",
+  display: "swap",
+})
+
+const courier = Courier_Prime({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-courier",
   display: "swap",
 })
 
@@ -108,10 +127,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`font-sans antialiased ${roboto.variable} ${libreBaskerville.variable} ${alexBrush.variable} ${oswald.variable} ${instrument.variable} ${interTight.variable} ${jetbrains.variable}`}
+        className={`font-sans antialiased ${roboto.variable} ${libreBaskerville.variable} ${alexBrush.variable} ${oswald.variable} ${instrument.variable} ${interTight.variable} ${jetbrains.variable} ${fraunces.variable} ${schibsted.variable} ${courier.variable}`}
       >
         <DevEditor />
-        <Preloader />
         <SmoothScroll>{children}</SmoothScroll>
         <Analytics />
       </body>
