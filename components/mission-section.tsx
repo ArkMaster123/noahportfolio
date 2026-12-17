@@ -1,119 +1,140 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { useScroll, useInView } from "framer-motion"
-import { motion } from "framer-motion"
-import { Briefcase, Lightbulb, Rocket, Users } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { animate, createScope, onScroll, stagger } from "animejs"
+
+const stats = [
+  { value: "9+", label: "Years Experience", tone: "text-ink" },
+  { value: "£1.5M", label: "Pipeline Built", tone: "text-flame" },
+  { value: "£100k+", label: "Revenue (12 months)", tone: "text-cobalt" },
+  { value: "200+", label: "Community Members", tone: "text-ink" },
+]
+
+const words: { t: string; hl?: boolean }[] = [
+  { t: "Transforming", hl: true },
+  { t: "complex" },
+  { t: "AI" },
+  { t: "into" },
+  { t: "real" },
+  { t: "business", hl: true },
+  { t: "value." },
+  { t: "From" },
+  { t: "startups" },
+  { t: "to" },
+  { t: "FTSE", hl: true },
+  { t: "100", hl: true },
+  { t: "companies." },
+]
 
 export default function MissionSection() {
-  const sectionRef = useRef<HTMLElement>(null)
-  const isInView = useInView(sectionRef, { once: true, amount: 0.3 })
-  const [scrollProgress, setScrollProgress] = useState(0)
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  })
+  const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect()
-        const sectionHeight = rect.height
-        const scrolled = -rect.top
-        const progress = Math.min(Math.max(scrolled / sectionHeight, 0), 1)
-        setScrollProgress(progress)
-      }
-    }
+    const scope = createScope({
+      root: ref,
+      mediaQueries: { reduce: "(prefers-reduced-motion: reduce)" },
+    }).add((self) => {
+      if (self?.matches.reduce) return
 
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    handleScroll()
+      animate(".about-word", {
+        id: "About words light up",
+        opacity: { from: 0.12, to: 1 },
+        ease: "linear",
+        delay: stagger(70, { from: "first" }),
+        autoplay: onScroll({
+          id: "About words observer",
+          target: ".about-statement",
+          enter: "85% start",
+          leave: "45% end",
+          sync: 0.5,
+        }),
+      })
 
-    return () => window.removeEventListener("scroll", handleScroll)
+      animate(".about-stat-num", {
+        id: "About numbers rise",
+        y: { from: "108%", to: "0%" },
+        duration: 1100,
+        ease: "out(4)",
+        delay: stagger(110, { from: "first" }),
+        autoplay: onScroll({
+          id: "About numbers observer",
+          target: ".about-stats",
+          enter: "88% start",
+          leave: "start end",
+          sync: "play none",
+          repeat: false,
+        }),
+      })
+
+      animate(".about-rule", {
+        id: "About rules draw",
+        scaleX: { from: 0, to: 1 },
+        duration: 1200,
+        ease: "out(4)",
+        delay: stagger(110, { from: "first" }),
+        autoplay: onScroll({
+          id: "About rules observer",
+          target: ".about-stats",
+          enter: "88% start",
+          leave: "start end",
+          sync: "play none",
+          repeat: false,
+        }),
+      })
+
+      animate(".about-para", {
+        id: "About paragraph fade",
+        opacity: { from: 0, to: 1 },
+        y: { from: 28, to: 0 },
+        duration: 1000,
+        ease: "out(3)",
+        autoplay: onScroll({
+          id: "About paragraph observer",
+          target: ".about-para-wrap",
+          enter: "92% start",
+          leave: "start end",
+          sync: "play none",
+          repeat: false,
+        }),
+      })
+    })
+    return () => scope.revert()
   }, [])
 
-  const stats = [
-    { icon: Briefcase, value: "9+", label: "Years Experience" },
-    { icon: Lightbulb, value: "£1.5M", label: "Pipeline Built" },
-    { icon: Rocket, value: "£100k+", label: "Revenue (12 months)" },
-    { icon: Users, value: "200+", label: "Community Members" },
-  ]
-
   return (
-    <section
-      id="about"
-      ref={sectionRef}
-      className="relative min-h-screen bg-lorenzo-dark text-lorenzo-text-light py-14 sm:py-16 md:py-24 flex items-center justify-center"
-    >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
-        {/* Stats Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-10 sm:mb-12 md:mb-16"
-        >
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="text-center min-w-0 p-3 sm:p-4 md:p-6 rounded-xl sm:rounded-2xl bg-white/5 border border-white/10"
-             >
-              <stat.icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-lorenzo-accent mx-auto mb-2 sm:mb-3" />
-              <div className="text-2xl sm:text-3xl md:text-4xl font-black text-lorenzo-accent mb-1">{stat.value}</div>
-              <div className="text-[11px] sm:text-xs md:text-sm leading-tight text-white/60 uppercase tracking-normal sm:tracking-wide break-words">
-                {stat.label}
-              </div>
-            </motion.div>
+    <section id="about" ref={ref} className="relative bg-paper px-5 py-28 text-ink sm:px-8 md:px-14 md:py-44">
+      <div className="mx-auto max-w-[96rem]">
+        <p className="mono mb-8 md:mb-12">(02) — About</p>
+
+        <h2 className="about-statement font-[family-name:var(--font-instrument)] text-[clamp(2.6rem,8.4vw,8.4rem)] leading-[0.98]">
+          {words.map((w) => (
+            <span key={w.t + (w.hl ? "h" : "")} className={`about-word inline-block pr-[0.22em] ${w.hl ? "italic text-flame" : ""}`}>
+              {w.t}
+            </span>
           ))}
-        </motion.div>
+        </h2>
 
-        <div className="text-center">
-          <h2 className="sm:hidden max-w-[20rem] mx-auto text-[2.5rem] font-black uppercase tracking-tight leading-[1.06]">
-            <span className="block text-lorenzo-accent font-brier text-[3rem] leading-[1.02]">Transforming</span>
-            <span className="block">Complex AI</span>
-            <span className="block">
-              Into <span className="text-lorenzo-accent font-brier">Real Business</span>
-            </span>
-            <span className="block">Value for Startups</span>
-            <span className="block">
-              to <span className="text-lorenzo-accent font-brier">FTSE 100</span>
-            </span>
-            <span className="block">Companies</span>
-          </h2>
-
-          <h2 className="hidden sm:block text-[clamp(2.2rem,8vw,5rem)] md:text-6xl lg:text-7xl font-black uppercase tracking-tight leading-[1.05] md:leading-[1.1] text-balance">
-            <span className="text-lorenzo-accent font-brier leading-[1.05] text-[clamp(2.7rem,10vw,6rem)] md:text-8xl">
-              TRANSFORMING
-            </span>{" "}
-            COMPLEX AI
-            <br />
-            INTO <span className="text-lorenzo-accent font-brier leading-[1.05]">REAL BUSINESS</span>
-            <br />
-            VALUE. FROM STARTUPS
-            <br />
-            TO <span className="text-lorenzo-accent font-brier leading-[1.05]">FTSE 100</span>
-            <br />
-            COMPANIES.
-          </h2>
+        <div className="about-stats mt-24 grid grid-cols-2 gap-x-6 gap-y-14 md:mt-40 lg:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <div className="about-rule h-px origin-left bg-ink" />
+              <div className="mt-5 overflow-hidden pb-2">
+                <div className={`about-stat-num font-[family-name:var(--font-instrument)] text-[clamp(3.2rem,8.4vw,8rem)] italic leading-[0.95] ${s.tone}`}>
+                  {s.value}
+                </div>
+              </div>
+              <p className="mono mt-2 opacity-70">{s.label}</p>
+            </div>
+          ))}
         </div>
 
-        {/* About Text */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="mt-12 md:mt-16 max-w-3xl mx-auto text-center px-1 sm:px-0"
-        >
-          <p className="text-base sm:text-lg md:text-xl text-white/80 leading-relaxed text-pretty">
-            From enterprise sales at Google and BAE Systems to founding AI companies and keynoting Vercel's NextJS Conference. Nine years of transforming businesses, now building AI products, automations, and growth strategies that turn complexity into commercial results.
+        <div className="about-para-wrap mt-24 grid md:mt-40 md:grid-cols-12">
+          <p className="about-para text-xl leading-relaxed text-pretty md:col-span-7 md:col-start-6 md:text-3xl md:leading-snug">
+            From enterprise sales at Google and BAE Systems to founding AI companies and keynoting Vercel's NextJS
+            Conference. Nine years of transforming businesses, now building AI products, automations, and growth
+            strategies that turn complexity into commercial results.
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

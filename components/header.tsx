@@ -1,206 +1,94 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Menu, X, Sparkles } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
+import { Sparkles, ArrowUpRight } from "lucide-react"
+
+const items = [
+  { label: "Speaking", href: "/speaking" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Achievements", href: "#achievements" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+]
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-  const [logoColor, setLogoColor] = useState<"white" | "dark">("dark")
+  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      const currentScroll = window.scrollY
-      setScrolled(currentScroll >= 300)
-
-      let newColor: "white" | "dark" = "dark"
-
-      if (currentScroll > 2) {
-        newColor = "white"
-      }
-
-      const headerOffset = 100
-
-      const sections = ["experience", "achievements", "services", "speaking", "social-section"]
-
-      sections.forEach((sectionId) => {
-        const section = document.getElementById(sectionId)
-        if (section) {
-          const rect = section.getBoundingClientRect()
-          if (rect.top <= headerOffset && rect.bottom > headerOffset) {
-            // Alternate colors based on section background
-            if (sectionId === "achievements" || sectionId === "speaking") {
-              newColor = "dark"
-            } else {
-              newColor = "white"
-            }
-          }
-        }
-      })
-
-      setLogoColor(newColor)
-    }
-
-    handleScroll()
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden"
-    } else {
+    document.body.style.overflow = open ? "hidden" : "unset"
+    return () => {
       document.body.style.overflow = "unset"
     }
-  }, [menuOpen])
+  }, [open])
 
   return (
     <>
-      <motion.header
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "backdrop-blur-md" : "bg-transparent"
-        }`}
-      >
-        <div className="mx-auto px-4 sm:px-6 md:px-12 flex items-center justify-between h-16">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col justify-center items-start mix-blend-difference min-w-0"
-          >
-            <h1
-              className={`font-brier text-2xl sm:text-3xl leading-none mt-1 tracking-tight font-bold transition-colors duration-300 whitespace-nowrap ${
-                logoColor === "white" ? "text-white" : "text-lorenzo-dark"
-              }`}
-            >
-              NOAH SANTONI
-            </h1>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex items-center gap-3 mix-blend-difference"
-          >
-            <Link href="/2025-wrapped">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="hidden md:flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#c8f550] to-[#a8e063] rounded-full text-black font-semibold text-sm"
-              >
-                <Sparkles className="w-4 h-4" />
-                <span>2025 Wrapped</span>
-              </motion.div>
+      <header className="fixed inset-x-0 top-0 z-50 text-white mix-blend-difference">
+        <div className="flex h-16 items-center justify-between px-5 sm:px-8 md:px-14">
+          <a href="#top" className="font-[family-name:var(--font-instrument)] text-2xl italic leading-none md:text-3xl">
+            Noah Santoni
+          </a>
+          <nav className="hidden items-center gap-8 lg:flex">
+            {items.slice(0, 5).map((i) => (
+              <Link key={i.label} href={i.href} className="mono group relative py-1">
+                {i.label}
+                <span className="absolute inset-x-0 -bottom-0.5 h-px origin-left scale-x-0 bg-current transition-transform duration-500 group-hover:scale-x-100" />
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-3">
+            <Link href="/2025-wrapped" className="mono hidden items-center gap-2 rounded-full border border-current px-4 py-2.5 md:inline-flex">
+              <Sparkles className="h-3.5 w-3.5" />
+              2025 Wrapped
             </Link>
-            <motion.button
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="p-2 bg-lorenzo-dark/80 border border-white/30 hover:bg-lorenzo-dark rounded-lg transition-colors text-white px-3 py-2.5"
+            <button
+              onClick={() => setOpen(!open)}
               aria-label="Menu"
+              className="mono rounded-full bg-white px-5 py-2.5 text-black"
             >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </motion.button>
-          </motion.div>
+              {open ? "Close" : "Menu"}
+            </button>
+          </div>
         </div>
-      </motion.header>
+      </header>
 
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-lorenzo-dark/95 backdrop-blur-xl z-40 flex items-center justify-center"
-            onClick={() => setMenuOpen(false)}
-          >
-            <motion.nav
-              initial="closed"
-              animate="open"
-              exit="closed"
-              variants={{
-                open: { transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
-                closed: { transition: { staggerChildren: 0.05, staggerDirection: -1 } },
-              }}
-              className="text-center"
-            >
-              <motion.ul className="space-y-6 text-4xl md:text-6xl font-black uppercase text-white">
-                {["ABOUT", "EXPERIENCE", "ACHIEVEMENTS", "SERVICES", "SPEAKING", "2025 WRAPPED", "CONTACT"].map(
-                  (item) => (
-                    <motion.li
-                      key={item}
-                      variants={{
-                        open: { opacity: 1, y: 0, rotate: 0 },
-                        closed: { opacity: 0, y: 20, rotate: -5 },
-                      }}
-                    >
-                      {item === "2025 WRAPPED" ? (
-                        <Link
-                          href="/2025-wrapped"
-                          className="inline-flex items-center gap-3 hover:text-lorenzo-accent transition-colors duration-300 hover:scale-110 transform"
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          <Sparkles className="w-8 h-8" />
-                          {item}
-                        </Link>
-                      ) : item === "SPEAKING" ? (
-                        <Link
-                          href="/speaking"
-                          className="inline-block hover:text-lorenzo-accent transition-colors duration-300 hover:scale-110 transform"
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          {item}
-                        </Link>
-                      ) : (
-                        <a
-                          href={`#${item.toLowerCase()}`}
-                          className="inline-block hover:text-lorenzo-accent transition-colors duration-300 hover:scale-110 transform"
-                          onClick={() => setMenuOpen(false)}
-                        >
-                          {item}
-                        </a>
-                      )}
-                    </motion.li>
-                  ),
-                )}
-              </motion.ul>
-
-              <motion.div
-                variants={{
-                  open: { opacity: 1, y: 0 },
-                  closed: { opacity: 0, y: 20 },
-                }}
-                className="mt-12 flex justify-center gap-6"
+      <div
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-flame px-5 pb-10 pt-28 text-ink transition-[clip-path] duration-[900ms] ease-[cubic-bezier(.76,0,.24,1)] sm:px-8 md:px-14 ${
+          open ? "[clip-path:circle(150%_at_100%_0%)]" : "[clip-path:circle(0%_at_100%_0%)]"
+        }`}
+        aria-hidden={!open}
+      >
+        <ul className="space-y-1">
+          {items.map((i, n) => (
+            <li key={i.label} className="overflow-hidden">
+              <Link
+                href={i.href}
+                onClick={() => setOpen(false)}
+                style={{ transitionDelay: open ? `${300 + n * 70}ms` : "0ms" }}
+                className={`group flex items-baseline gap-5 font-[family-name:var(--font-instrument)] text-[clamp(3rem,10vw,8rem)] italic leading-[1] transition-transform duration-700 ease-out hover:translate-x-4 ${
+                  open ? "translate-y-0" : "translate-y-full"
+                }`}
               >
-                {["LINKEDIN", "BORN & BRAND", "GROUNDCTRL"].map((social) => (
-                  <motion.a
-                    key={social}
-                    whileHover={{ scale: 1.1, color: "#c8f550" }}
-                    href={
-                      social === "LINKEDIN"
-                        ? "https://www.linkedin.com/in/noahsantoni/"
-                        : social === "BORN & BRAND"
-                          ? "https://bornandbrand.com"
-                          : "#"
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm font-bold text-white/60 hover:text-lorenzo-accent transition-colors"
-                  >
-                    {social}
-                  </motion.a>
-                ))}
-              </motion.div>
-            </motion.nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                <span className="mono not-italic font-[family-name:var(--font-jetbrains)]">0{n + 1}</span>
+                {i.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mono flex flex-wrap gap-x-8 gap-y-3">
+          <a href="https://www.linkedin.com/in/noahsantoni/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">
+            LinkedIn <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <a href="https://bornandbrand.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">
+            Born & Brand <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
+          <Link href="/2025-wrapped" onClick={() => setOpen(false)} className="inline-flex items-center gap-1">
+            2025 Wrapped <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      </div>
     </>
   )
 }

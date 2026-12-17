@@ -4,6 +4,7 @@ import type React from "react"
 
 import { useEffect } from "react"
 import Lenis from "lenis"
+import { engine } from "animejs"
 
 export default function SmoothScroll({
   children,
@@ -15,19 +16,25 @@ export default function SmoothScroll({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      smoothTouch: false,
       touchMultiplier: 2,
     })
 
-    function raf(time: number) {
+    // One clock for scroll and animation: Lenis and Anime.js advance in the same frame,
+    // so scroll-linked motion never lags the smoothed scroll position.
+    engine.useDefaultMainLoop = false
+    let frame = 0
+    const tick = (time: number) => {
       lenis.raf(time)
-      requestAnimationFrame(raf)
+      engine.update(time)
+      frame = requestAnimationFrame(tick)
     }
-
-    requestAnimationFrame(raf)
+    frame = requestAnimationFrame(tick)
 
     return () => {
+      cancelAnimationFrame(frame)
       lenis.destroy()
+      engine.useDefaultMainLoop = true
+      engine.wake()
     }
   }, [])
 

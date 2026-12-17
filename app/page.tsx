@@ -7,18 +7,20 @@ import ServicesSection from "@/components/services-section"
 import SpeakingSection from "@/components/speaking-section"
 import SocialSection from "@/components/social-section"
 import Footer from "@/components/footer"
+import ScrollProgress from "@/components/scroll-progress"
 
 export default function Home() {
   return (
-    <main className="relative">
+    <main className="site relative bg-paper text-ink">
+      <ScrollProgress />
       <Header />
       <HeroSection />
       <div className="relative z-10">
+        <SpeakingSection />
         <MissionSection />
         <ExperienceSection />
         <AchievementsSection />
         <ServicesSection />
-        <SpeakingSection />
         <SocialSection />
         <Footer />
       </div>

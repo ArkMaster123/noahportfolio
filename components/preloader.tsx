@@ -8,12 +8,10 @@ export default function Preloader() {
 
   useEffect(() => {
     document.body.style.overflow = "hidden"
-
     const timer = setTimeout(() => {
       setIsVisible(false)
       document.body.style.overflow = "unset"
-    }, 3500)
-
+    }, 2200)
     return () => {
       clearTimeout(timer)
       document.body.style.overflow = "unset"
@@ -25,31 +23,23 @@ export default function Preloader() {
       {isVisible && (
         <motion.div
           initial={{ y: 0 }}
-          exit={{ y: "-100%", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#ccff00] text-black"
+          exit={{ y: "-100%", transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] } }}
+          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden bg-[#0e0e10] text-[#f1ece2]"
         >
-          <div className="relative flex items-center justify-center overflow-hidden">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="relative flex flex-col items-center text-6xl md:text-8xl lg:text-9xl font-bold uppercase tracking-tighter"
-            >
-              <span className="font-brier">NOAH</span>
-              <span className="font-[family-name:var(--font-oswald)] text-4xl md:text-5xl lg:text-6xl -mt-2">
-                SANTONI
-              </span>
-            </motion.div>
-          </div>
-
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-            className="absolute bottom-12 font-[family-name:var(--font-oswald)] text-sm md:text-base font-bold tracking-widest uppercase"
+            initial={{ y: "100%" }}
+            animate={{ y: "28%" }}
+            transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute left-1/2 top-1/2 h-[90vmin] w-[90vmin] -translate-x-1/2 rounded-full bg-[#ff4b1f]"
+          />
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2 }}
+            className="relative font-[family-name:var(--font-instrument)] text-[16vw] italic leading-[0.9] tracking-tight mix-blend-difference text-white"
           >
-            AI INNOVATION & GROWTH
-          </motion.div>
+            Noah Santoni
+          </motion.h1>
         </motion.div>
       )}
     </AnimatePresence>

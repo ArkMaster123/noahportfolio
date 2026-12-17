@@ -3,14 +3,12 @@ import { Linkedin, Globe, Mail, ArrowUpRight } from "lucide-react"
 
 export default function Footer() {
   return (
-    <footer className="bg-lorenzo-dark py-16 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto">
-        {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
+    <footer className="relative overflow-hidden bg-ink px-5 pt-20 text-paper sm:px-8 md:px-14">
+      <div className="mx-auto max-w-[96rem]">
+        <div className="mb-16 grid grid-cols-1 gap-12 md:grid-cols-3">
           <div>
-            <h2 className="font-brier text-4xl text-white mb-4">NOAH SANTONI</h2>
-            <p className="text-white/60 text-sm leading-relaxed">
+            <h2 className="font-[family-name:var(--font-instrument)] text-5xl italic">Noah Santoni</h2>
+            <p className="mt-4 text-sm leading-relaxed text-paper/60">
               Head of Growth @ GroundCtrl
               <br />
               Founder @ Born & Brand
@@ -18,66 +16,45 @@ export default function Footer() {
               AI Innovation & Business Growth
             </p>
           </div>
-
-          {/* Quick Links */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Quick Links</h4>
+            <h4 className="mono mb-4 text-paper/50">Quick Links</h4>
             <ul className="space-y-2">
-              {["About", "Experience", "Achievements", "Services", "Speaking"].map((item) => (
+              {["Speaking", "About", "Experience", "Achievements", "Services"].map((item) => (
                 <li key={item}>
-                  <a
-                    href={`#${item.toLowerCase()}`}
-                    className="text-white hover:text-lorenzo-accent transition-colors text-sm font-medium"
-                  >
+                  <a href={`#${item.toLowerCase()}`} className="text-sm font-medium transition-colors hover:text-flame">
                     {item}
                   </a>
                 </li>
               ))}
             </ul>
           </div>
-
-          {/* Connect */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-[0.2em] text-white/40 mb-4">Connect</h4>
-            <div className="space-y-3">
-              <a
-                href="https://www.linkedin.com/in/noahsantoni/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-white hover:text-lorenzo-accent transition-colors text-sm"
-              >
-                <Linkedin className="w-4 h-4" />
+            <h4 className="mono mb-4 text-paper/50">Connect</h4>
+            <div className="space-y-3 text-sm">
+              <a href="https://www.linkedin.com/in/noahsantoni/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-flame">
+                <Linkedin className="h-4 w-4" />
                 LinkedIn
-                <ArrowUpRight className="w-3 h-3" />
+                <ArrowUpRight className="h-3 w-3" />
               </a>
-              <a
-                href="https://bornandbrand.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 text-white hover:text-lorenzo-accent transition-colors text-sm"
-              >
-                <Globe className="w-4 h-4" />
+              <a href="https://bornandbrand.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 transition-colors hover:text-flame">
+                <Globe className="h-4 w-4" />
                 Born & Brand
-                <ArrowUpRight className="w-3 h-3" />
+                <ArrowUpRight className="h-3 w-3" />
               </a>
-              <a
-                href="mailto:noah@bornandbrand.com"
-                className="flex items-center gap-2 text-white hover:text-lorenzo-accent transition-colors text-sm"
-              >
-                <Mail className="w-4 h-4" />
+              <a href="mailto:noah@bornandbrand.com" className="flex items-center gap-2 transition-colors hover:text-flame">
+                <Mail className="h-4 w-4" />
                 noah@bornandbrand.com
               </a>
             </div>
           </div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="border-t border-white/10 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-            <p>© 2025 Noah Santoni. All rights reserved.</p>
-            <p>Built with passion in London</p>
-          </div>
+        <div className="mono flex flex-col items-center justify-between gap-4 border-t border-paper/15 py-8 text-paper/40 md:flex-row">
+          <p>© 2025 Noah Santoni. All rights reserved.</p>
+          <p>Built with passion in London</p>
         </div>
+      </div>
+      <div aria-hidden className="pointer-events-none -mb-[3.2vw] select-none whitespace-nowrap text-center font-[family-name:var(--font-instrument)] text-[19vw] italic leading-[0.8] text-flame">
+        Noah Santoni
       </div>
     </footer>
   )

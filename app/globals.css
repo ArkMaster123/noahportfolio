@@ -242,3 +242,28 @@
   font-size: 1050px;
   line-height: 600px;
 }
+
+/* ---- Flight log redesign ---- */
+@theme inline {
+  --color-paper: #f1ece2;
+  --color-paper2: #e6dfd0;
+  --color-ink: #0e0e10;
+  --color-flame: #ff4b1f;
+  --color-cobalt: #2a3cf0;
+  --font-display: var(--font-instrument), "Times New Roman", serif;
+  --font-body: var(--font-intertight), "Helvetica Neue", Arial, sans-serif;
+  --font-mono2: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+}
+.site { font-family: var(--font-intertight), "Helvetica Neue", Arial, sans-serif; }
+.site h1, .site h2, .site h3, .site h4 { text-transform: none; letter-spacing: -0.025em; font-weight: 400; }
+.mono {
+  font-family: var(--font-jetbrains), ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+svg :is(path, line, polyline, polygon, rect, circle, ellipse, text, image, use):not([transform]) {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}

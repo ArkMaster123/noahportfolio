@@ -1,7 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Building2, Calendar, MapPin, ExternalLink } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { animate, createScope, onScroll, stagger, svg } from "animejs"
+import { ArrowUpRight } from "lucide-react"
 
 interface Experience {
   title: string
@@ -66,131 +67,169 @@ const experiences: Experience[] = [
   },
 ]
 
+const skins = [
+  "bg-flame text-ink",
+  "bg-paper text-ink",
+  "bg-cobalt text-paper",
+  "bg-paper2 text-ink",
+  "bg-paper text-ink",
+]
+
 export default function ExperienceSection() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const scope = createScope({
+      root: ref,
+      mediaQueries: {
+        reduce: "(prefers-reduced-motion: reduce)",
+        desk: "(min-width: 768px)",
+      },
+    }).add((self) => {
+      if (self?.matches.reduce) return
+
+      if (self?.matches.desk) {
+        animate(".fl-track", {
+          id: "Flight track desktop",
+          x: { from: "0%", to: "-66.9%" },
+          ease: "linear",
+          autoplay: onScroll({
+            id: "Flight track desktop observer",
+            target: ".fl-section",
+            enter: "start start",
+            leave: "end end",
+            sync: 0.25,
+          }),
+        })
+      } else {
+        animate(".fl-track", {
+          id: "Flight track mobile",
+          x: { from: "0%", to: "-80.8%" },
+          ease: "linear",
+          autoplay: onScroll({
+            id: "Flight track mobile observer",
+            target: ".fl-section",
+            enter: "start start",
+            leave: "end end",
+            sync: 0.25,
+          }),
+        })
+      }
+
+      animate(".fl-rocket", {
+        ...svg.createMotionPath(".fl-path"),
+        id: "Flight rocket",
+        ease: "linear",
+        autoplay: onScroll({
+          id: "Flight rocket observer",
+          target: ".fl-section",
+          enter: "start start",
+          leave: "end end",
+          sync: 0.25,
+        }),
+      })
+
+      animate(svg.createDrawable(".fl-trail"), {
+        id: "Flight trail draw",
+        draw: "0 1",
+        ease: "linear",
+        autoplay: onScroll({
+          id: "Flight trail observer",
+          target: ".fl-section",
+          enter: "start start",
+          leave: "end end",
+          sync: 0.25,
+        }),
+      })
+
+      animate(".fl-title-line", {
+        id: "Flight title rise",
+        y: { from: "110%", to: "0%" },
+        duration: 1200,
+        ease: "out(4)",
+        delay: stagger(140, { from: "first" }),
+        autoplay: onScroll({
+          id: "Flight title observer",
+          target: ".fl-section",
+          enter: "60% start",
+          leave: "start end",
+          sync: "play none",
+          repeat: false,
+        }),
+      })
+    })
+    return () => {
+      // Motion-path animations read their SVG path on revert; it can already be detached on unmount.
+      try {
+        scope.revert()
+      } catch {}
+    }
+  }, [])
+
   return (
-    <section id="experience" className="relative min-h-screen bg-lorenzo-light py-24 px-6 md:px-12">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-tight text-lorenzo-dark">
-            <span className="block font-sans leading-[0.85]">CAREER</span>
-            <span className="block font-brier text-lorenzo-dark">JOURNEY</span>
-          </h2>
-          <p className="text-base mt-6 max-w-2xl text-lorenzo-dark/70 md:text-lg">
-            A decade of transforming businesses through strategic growth, account management, and AI innovation.
-          </p>
-        </motion.div>
+    <section id="experience" ref={ref} className="fl-section relative h-[520vh] bg-ink text-paper">
+      <div className="sticky top-0 h-[100svh] overflow-hidden">
+        <p className="mono absolute left-5 top-20 z-10 sm:left-8 md:left-14">(03) — Experience</p>
 
-        <div className="space-y-8">
-          {experiences.map((exp, index) => (
-            <motion.div
+        <svg viewBox="0 0 1600 200" preserveAspectRatio="none" className="absolute inset-x-0 top-[9svh] h-[16svh] w-full overflow-visible" aria-hidden>
+          <path className="fl-path" d="M0,140 C220,20 420,20 640,110 S1040,200 1260,90 S1520,30 1600,70" fill="none" stroke="#f1ece2" strokeOpacity="0.25" strokeWidth="2" strokeDasharray="4 10" />
+          <path className="fl-trail" d="M0,140 C220,20 420,20 640,110 S1040,200 1260,90 S1520,30 1600,70" fill="none" stroke="#ff4b1f" strokeWidth="4" strokeLinecap="round" />
+          <g className="fl-rocket">
+            <polygon points="-22,-12 22,0 -22,12 -12,0" fill="#f1ece2" />
+          </g>
+        </svg>
+
+        <div className="fl-track flex h-full w-max items-center gap-[4vw] pl-[6vw] pr-[6vw] pt-24">
+          <div className="w-[80vw] shrink-0 md:w-[40vw]">
+            <h2 className="font-[family-name:var(--font-instrument)] text-[clamp(4rem,12vw,11rem)] leading-[0.9]">
+              <span className="block overflow-hidden pb-[0.1em]">
+                <span className="fl-title-line block">Career</span>
+              </span>
+              <span className="block overflow-hidden pb-[0.1em]">
+                <span className="fl-title-line block italic text-flame">Journey</span>
+              </span>
+            </h2>
+            <p className="mt-6 max-w-md text-lg text-paper/70 md:text-xl">
+              A decade of transforming businesses through strategic growth, account management, and AI innovation.
+            </p>
+            <p className="mono mt-10 text-paper/50">Keep scrolling →</p>
+          </div>
+
+          {experiences.map((exp, i) => (
+            <article
               key={exp.company + exp.title}
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="relative"
+              className={`flex h-[64svh] min-h-[30rem] w-[82vw] shrink-0 overflow-hidden rounded-[2rem] md:w-[46vw] ${skins[i % skins.length]}`}
             >
-              {/* Timeline Line */}
-              {index < experiences.length - 1 && (
-                <div className="absolute left-[23px] top-16 bottom-0 w-0.5 bg-lorenzo-dark/20" />
-              )}
-
-              <div className="flex gap-6">
-                {/* Timeline Dot */}
-                <div
-                  className={`relative z-10 w-12 h-12 rounded-full flex items-center justify-center shrink-0 ${
-                    exp.current ? "bg-lorenzo-accent" : "bg-lorenzo-dark/20"
-                  }`}
-                >
-                  <Building2 className={`w-5 h-5 ${exp.current ? "text-lorenzo-dark" : "text-lorenzo-dark/60"}`} />
+              <div className="relative flex w-12 shrink-0 items-center justify-center border-r-2 border-dashed border-current/40 md:w-16">
+                <span className="mono -rotate-90 whitespace-nowrap">{exp.period}</span>
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col p-6 md:p-9">
+                <div className="mono flex items-center justify-between opacity-80">
+                  <span>No. {String(i + 1).padStart(2, "0")}</span>
+                  <span className="flex items-center gap-2">
+                    {exp.current && <span className="h-2 w-2 animate-pulse rounded-full bg-current" />}
+                    {exp.current ? "Current" : exp.location}
+                  </span>
                 </div>
-
-                {/* Content Card */}
-                <div
-                  className={`flex-1 p-6 rounded-2xl transition-all duration-300 ${
-                    exp.current
-                      ? "bg-lorenzo-dark text-white"
-                      : "bg-white border border-lorenzo-dark/10 hover:border-lorenzo-accent/50"
-                  }`}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
-                    <div>
-                      <h3
-                        className={`text-xl md:text-2xl font-black uppercase ${
-                          exp.current ? "text-white" : "text-lorenzo-dark"
-                        }`}
-                      >
-                        {exp.title}
-                      </h3>
-                      <div className="flex items-center gap-2 mt-1">
-                        <span className={`font-bold ${exp.current ? "text-lorenzo-accent" : "text-lorenzo-dark"}`}>
-                          {exp.company}
-                        </span>
-                        {exp.link && (
-                          <a
-                            href={exp.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="hover:text-lorenzo-accent"
-                          >
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    {exp.current && (
-                      <span className="px-3 py-1 bg-lorenzo-accent text-lorenzo-dark text-xs font-bold uppercase rounded-full">
-                        Current
-                      </span>
-                    )}
-                  </div>
-
-                  <div
-                    className={`flex flex-wrap gap-4 text-sm mb-4 ${
-                      exp.current ? "text-white/60" : "text-lorenzo-dark/60"
-                    }`}
-                  >
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" />
-                      {exp.period}
+                <h3 className="mt-5 font-[family-name:var(--font-instrument)] text-[clamp(2.4rem,4.6vw,4.8rem)] italic leading-[0.95]">
+                  {exp.company}
+                </h3>
+                <p className="mt-2 text-base font-semibold md:text-lg">{exp.title}</p>
+                <p className="mt-4 text-sm leading-relaxed opacity-85 text-pretty md:text-base">{exp.description}</p>
+                <div className="mt-auto flex flex-wrap items-center gap-2 pt-5">
+                  {exp.highlights?.map((h) => (
+                    <span key={h} className="mono rounded-full border border-current/50 px-3 py-1.5">
+                      {h}
                     </span>
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-4 h-4" />
-                      {exp.location}
-                    </span>
-                  </div>
-
-                  <p
-                    className={`text-sm md:text-base leading-relaxed ${
-                      exp.current ? "text-white/80" : "text-lorenzo-dark/70"
-                    }`}
-                  >
-                    {exp.description}
-                  </p>
-
-                  {exp.highlights && (
-                    <div className="flex flex-wrap gap-2 mt-4">
-                      {exp.highlights.map((highlight) => (
-                        <span
-                          key={highlight}
-                          className={`px-3 py-1 text-xs font-bold uppercase rounded-full ${
-                            exp.current ? "bg-white/10 text-white/80" : "bg-lorenzo-dark/5 text-lorenzo-dark/70"
-                          }`}
-                        >
-                          {highlight}
-                        </span>
-                      ))}
-                    </div>
+                  ))}
+                  {exp.link && (
+                    <a href={exp.link} target="_blank" rel="noopener noreferrer" className="mono ml-auto inline-flex items-center gap-1 underline underline-offset-4">
+                      Visit <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
                   )}
                 </div>
               </div>
-            </motion.div>
+            </article>
           ))}
         </div>
       </div>

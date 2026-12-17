@@ -1,7 +1,8 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { ArrowRight, Rocket, Bot, BarChart3, Lightbulb, Wrench, Presentation } from "lucide-react"
+import { useEffect, useRef } from "react"
+import { animate, createScope, onScroll, stagger } from "animejs"
+import { ArrowRight, ArrowUpRight, Rocket, Bot, BarChart3, Lightbulb, Wrench, Presentation } from "lucide-react"
 
 const services = [
   {
@@ -42,70 +43,105 @@ const services = [
   },
 ]
 
+const skins = [
+  "bg-paper text-ink",
+  "bg-flame text-ink",
+  "bg-ink text-paper",
+  "bg-paper2 text-ink",
+  "bg-flame text-ink",
+  "bg-paper text-ink",
+]
+
 export default function ServicesSection() {
+  const ref = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const scope = createScope({
+      root: ref,
+      mediaQueries: { reduce: "(prefers-reduced-motion: reduce)" },
+    }).add((self) => {
+      if (self?.matches.reduce) return
+
+      animate(".svc-line", {
+        id: "Services title rise",
+        y: { from: "110%", to: "0%" },
+        duration: 1200,
+        ease: "out(4)",
+        delay: stagger(140, { from: "first" }),
+        autoplay: onScroll({
+          id: "Services title observer",
+          target: ".svc-title",
+          enter: "88% start",
+          leave: "start end",
+          sync: "play none",
+          repeat: false,
+        }),
+      })
+
+      animate(".svc-star", {
+        id: "Services star spin",
+        rotate: { from: 0, to: 540 },
+        ease: "linear",
+        autoplay: onScroll({
+          id: "Services star observer",
+          target: ".svc-section",
+          enter: "start end",
+          leave: "end start",
+          sync: 0.3,
+        }),
+      })
+    })
+    return () => scope.revert()
+  }, [])
+
   return (
-    <section id="services" className="relative bg-lorenzo-dark py-24 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="mb-16"
-        >
-          <p className="text-xs md:text-sm font-bold uppercase tracking-[0.4em] text-white/40 mb-4">WHAT I DO</p>
-          <h2 className="text-5xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-tight text-white">
-            <span className="block font-sans leading-[0.85]">SERVICES &</span>
-            <span className="block font-brier text-lorenzo-accent">EXPERTISE</span>
+    <section id="services" ref={ref} className="svc-section relative bg-cobalt px-5 py-28 text-paper sm:px-8 md:px-14 md:py-44">
+      <div className="mx-auto grid max-w-[96rem] gap-14 lg:grid-cols-12">
+        <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+          <p className="mono mb-8">(05) — What I do</p>
+          <h2 className="svc-title font-[family-name:var(--font-instrument)] text-[clamp(3.6rem,10vw,9.5rem)] leading-[0.9]">
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span className="svc-line block">Services &amp;</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.1em]">
+              <span className="svc-line block italic text-flame">Expertise</span>
+            </span>
           </h2>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-lorenzo-accent/50 transition-all duration-300 hover:bg-white/10"
-            >
-              {/* Icon */}
-              <div className="w-14 h-14 bg-lorenzo-accent/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-lorenzo-accent/30 transition-colors">
-                <service.icon className="w-7 h-7 text-lorenzo-accent" />
-              </div>
-
-              {/* Content */}
-              <h3 className="text-2xl font-black text-white uppercase mb-3">{service.title}</h3>
-              <p className="text-white/60 text-sm leading-relaxed mb-6">{service.description}</p>
-
-              {/* CTA */}
-              <button className="flex items-center gap-2 text-lorenzo-accent font-bold text-sm uppercase tracking-wider group-hover:gap-3 transition-all">
-                {service.cta}
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          viewport={{ once: true }}
-          className="mt-16 text-center"
-        >
+          <div className="svc-star mt-10 hidden w-fit font-[family-name:var(--font-instrument)] text-[9rem] leading-none text-flame lg:block">✺</div>
           <a
             href="https://bornandbrand.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 bg-lorenzo-accent text-lorenzo-dark px-8 py-4 rounded-full text-sm font-black uppercase hover:scale-105 transition-transform duration-300 shadow-lg"
+            className="group mt-10 inline-flex items-center gap-3 rounded-full bg-paper px-7 py-4 text-sm font-semibold uppercase tracking-wide text-ink transition-transform duration-500 hover:scale-105 md:text-base"
           >
             EXPLORE BORN & BRAND
-            <ArrowRight className="w-5 h-5" />
+            <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-1 group-hover:translate-x-1" />
           </a>
-        </motion.div>
+        </div>
+
+        <ul className="lg:col-span-7">
+          {services.map((service, i) => (
+            <li
+              key={service.title}
+              className="sticky mb-6"
+              style={{ top: `${6.5 + i * 1.1}rem` }}
+            >
+              <div className={`flex min-h-[22rem] flex-col rounded-[2rem] p-7 shadow-[0_-12px_40px_rgba(0,0,0,0.18)] md:min-h-[26rem] md:p-10 ${skins[i]}`}>
+                <div className="mono flex items-center justify-between">
+                  <span>No. {String(i + 1).padStart(2, "0")}</span>
+                  <service.icon className="h-6 w-6" />
+                </div>
+                <h3 className="mt-8 font-[family-name:var(--font-instrument)] text-[clamp(2.8rem,5.6vw,5.4rem)] italic leading-[0.92]">
+                  {service.title}
+                </h3>
+                <p className="mt-5 max-w-lg text-base leading-relaxed opacity-85 text-pretty md:text-lg">{service.description}</p>
+                <span className="mono mt-auto inline-flex items-center gap-2 pt-8">
+                  {service.cta} <ArrowRight className="h-4 w-4" />
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
