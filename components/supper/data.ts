@@ -1,4 +1,4 @@
-// All homepage copy. Text from the previous site is kept verbatim.
+// All homepage copy and content. Real copy only; nothing invented.
 
 export interface Experience {
   title: string
@@ -67,67 +67,74 @@ export const services = [
   {
     title: "RAPID MVPs",
     description: "Transform your idea into a working product in weeks, not months. Validate fast, iterate faster.",
-    cta: "Build with us",
   },
   {
     title: "AI Automations",
     description: "Intelligent chatbots, agent swarms, and workflow automation that actually deliver ROI.",
-    cta: "Automate now",
   },
   {
     title: "AI Audits",
     description: "Comprehensive assessment of your AI readiness with actionable recommendations.",
-    cta: "Get audited",
   },
   {
     title: "AI Strategy",
     description: "Predictive analytics and AI implementation roadmaps for businesses of all sizes.",
-    cta: "Strategize",
   },
   {
     title: "RFP Generation",
     description: "AI-powered proposal generation that wins contracts and closes deals faster.",
-    cta: "Win more",
   },
   {
     title: "Workshops",
     description: "Interactive sessions including 'When not to use AI' across HR, Manufacturing, and Publishing.",
-    cta: "Book session",
   },
 ]
 
+// The three signature engagements that make up the menu card.
+// Ordered like a meal: the 2024 forum to start, the 2025 keynote as the main, the 2025 hackathon to finish.
+// Dates and locations come from the real speaking history in speaking-events.ts.
 export const speakingEngagements = [
   {
-    event: "Vercel NextJS Conference",
-    venue: "Virtual / Global",
+    event: "RAION SAIF, Gibraltar",
+    date: "24–26 Mar 2024",
+    venue: "Gibraltar",
+    audience: "25 hand-picked global leaders",
+    topic: "AI Product Development & Vibe Coding",
+    type: "Invited Leader",
+    course: "To start",
+  },
+  {
+    event: "Next.js London Watch Party",
+    date: "22 Oct 2025",
+    venue: "London, UK",
     audience: "Developer Community",
-    topic: "WordPress to NextJS Migrations & AI-Powered Development",
+    topic: "WordPress to Next.js Migrations & AI-Powered Development",
     type: "Keynote Speaker",
+    course: "Main",
   },
   {
     event: "Cloudflare Hackathon",
+    date: "2025",
     venue: "Virtual",
     audience: "Global Developer Community",
     topic: "MCP for AI Psychosis (3rd Place)",
-    type: "Hackathon (3rd Place)",
-  },
-  {
-    event: "RAION SAIF, Gibraltar",
-    venue: "Gibraltar",
-    audience: "25 Elite Global Talents",
-    topic: "AI Product Development & Vibe Coding",
-    type: "Invited Leader",
+    type: "Hackathon · 3rd Place",
+    course: "To finish",
   },
 ]
 
-export const achievements = [
-  { title: "3rd Place", subtitle: "Cloudflare Hackathon", description: "MCP for AI Psychosis project" },
-  { title: "4th Place", subtitle: "Anthropic & Lovable", description: "AI Agents for Trade Industry" },
-  { title: "RAION SAIF", subtitle: "Gibraltar Invitation", description: "Leading 25 elite global talent" },
-  { title: "40%", subtitle: "Efficiency Boost", description: "Fintech AI agent swarms" },
-  { title: "30%", subtitle: "Cost Reduction", description: "Healthcare chatbots" },
-  { title: "25%", subtitle: "Avg Revenue Growth", description: "For 50+ entrepreneurs" },
-]
+export const achievements = {
+  awards: [
+    { title: "3rd Place", subtitle: "Cloudflare Hackathon", description: "MCP for AI Psychosis project" },
+    { title: "4th Place", subtitle: "Anthropic & Lovable", description: "AI Agents for Trade Industry" },
+    { title: "RAION SAIF", subtitle: "Gibraltar Invitation", description: "Leading 25 elite global talent" },
+  ],
+  results: [
+    { title: "40%", subtitle: "Efficiency Boost", description: "Fintech AI agent swarms" },
+    { title: "30%", subtitle: "Cost Reduction", description: "Healthcare chatbots" },
+    { title: "25%", subtitle: "Avg Revenue Growth", description: "For 50+ entrepreneurs" },
+  ],
+}
 
 export const stats = [
   { value: "9+", label: "Years Experience" },
@@ -157,7 +164,7 @@ type Logo = { src: string; w: number; h: number }
 export type Guest = { name: string; relation: string; logos?: Logo[]; wordmark?: boolean }
 
 export const guests: Guest[] = [
-  { name: "Vercel", relation: "Keynote, Vercel NextJS Conference", logos: [{ src: "/logos/vercel.svg", w: 16, h: 16 }] },
+  { name: "Vercel", relation: "Keynote, Next.js London Watch Party", logos: [{ src: "/logos/vercel.svg", w: 16, h: 16 }] },
   { name: "Cloudflare", relation: "Hackathon, 3rd place", logos: [{ src: "/logos/cloudflare.svg", w: 22, h: 22 }] },
   {
     name: "Anthropic & Lovable",
@@ -171,7 +178,7 @@ export const guests: Guest[] = [
   { name: "RAION SAIF", relation: "Invited to Gibraltar, leading 25 elite global talent" },
   { name: "GroundCtrl", relation: "Head of Growth, Jul 2025 – Present" },
   { name: "Eli Lilly", relation: "Consulting client, Born & Brand", wordmark: true, logos: [{ src: "/logos/eli-lilly.svg", w: 57, h: 31 }] },
-  { name: "Google", relation: "Enterprise client, Whataidea", logos: [{ src: "/logos/google.svg", w: 18, h: 18 }] },
+  { name: "Google", relation: "Enterprise client, Whataidea" },
   { name: "Crowdstrike", relation: "Enterprise client, Whataidea", wordmark: true, logos: [{ src: "/logos/crowdstrike.svg", w: 103, h: 19 }] },
   { name: "BAE Systems", relation: "Enterprise client, Whataidea", wordmark: true, logos: [{ src: "/logos/bae-systems-mono.svg", w: 110, h: 17 }] },
   { name: "PepsiCo", relation: "Enterprise account, Euromonitor", wordmark: true, logos: [{ src: "/logos/pepsico.svg", w: 91, h: 21 }] },
@@ -184,10 +191,47 @@ export const EMAIL_GENERAL = "noah@bornandbrand.com"
 export const LINKEDIN = "https://www.linkedin.com/in/noahsantoni/"
 export const BORN_AND_BRAND = "https://bornandbrand.com"
 
+// One primary label for the booking intent, used on every button and link.
+export const BOOK_LABEL = "Book Noah to speak"
+export const SPEAKING_SHEET_HREF = "/speaking"
+
+// Real event photography with real captions and unique alt text.
+// The Vercel v0 image is a post screenshot, so it lives on /speaking, not in the photo strip.
 export const photos = [
-  "/events/nextjsconference.jpeg",
-  "/events/lightningaielevenlabsclone.jpeg",
-  "/events/DrupalAIConference.jpeg",
-  "/events/SurreyDevs.jpeg",
-  "/events/vercelv0event.png",
+  {
+    src: "/events/nextjsconference.jpeg",
+    event: "Next.js London Watch Party",
+    meta: "London · 22 Oct 2025",
+    role: "Keynote",
+    alt: "Noah Santoni at the podium at the Next.js London Watch Party, with a screen reading Hi, I'm Noah, Head of Growth at GroundCtrl",
+  },
+  {
+    src: "/events/lightningaielevenlabsclone.jpeg",
+    event: "Lightning AI",
+    meta: "London · 2025",
+    role: "Talk",
+    alt: "Noah Santoni speaking into a microphone at a Lightning AI community event in London, with Replit, Windsurf and Cursor on the screen behind him",
+  },
+  {
+    src: "/events/DrupalAIConference.jpeg",
+    event: "Drupal Meetup London",
+    meta: "London · 20 Feb 2024",
+    role: "Talk",
+    alt: "Group photo of the Drupal Meetup London community with Noah Santoni standing in the centre",
+  },
+  {
+    src: "/events/SurreyDevs.jpeg",
+    event: "SurreyDevs",
+    meta: "Surrey · 25 Jan 2024",
+    role: "Talk",
+    alt: "Noah Santoni with two SurreyDevs organisers in front of a screen reading Build your own chatbot with Flowise",
+  },
 ]
+
+// The hero print. Noah on the mic, clearly speaking, in the real Lightning AI talk.
+export const heroPhoto = {
+  src: "/events/lightningaielevenlabsclone.jpeg",
+  alt: "Noah Santoni speaking into a microphone at a Lightning AI community event in London, in front of a screen showing Replit, Windsurf and Cursor",
+  caption: "Lightning AI · London",
+  captionRight: "On the mic, 2025",
+}
