@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { createScope, createTimeline, splitText, stagger } from "animejs"
 import { ArrowDown } from "lucide-react"
+import { BOOK_LABEL, heroPhoto } from "./data"
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null)
@@ -76,29 +77,27 @@ export default function Hero() {
       <noscript>
         <style>{".hero-pending [data-intro]{opacity:1!important}"}</style>
       </noscript>
-      <div className="mx-auto grid max-w-[84rem] gap-12 px-5 pb-16 pt-14 md:grid-cols-12 md:gap-10 md:px-10 md:pb-24 md:pt-24">
-        <div className="md:col-span-7 md:pt-6">
+      <div className="mx-auto grid max-w-[84rem] gap-8 px-5 pb-10 pt-8 md:grid-cols-12 md:gap-10 md:px-10 md:pb-14 md:pt-12">
+        <div className="md:col-span-7 md:pt-3">
           <p data-intro className="hero-kicker f-ticket caps text-[15px] text-tomato">
             An evening with
           </p>
-          <h1 data-intro className="hero-name f-display mt-5 text-[clamp(3.6rem,10.5vw,9.5rem)] leading-[0.95] tracking-[-0.02em]">
+          <h1 data-intro className="hero-name f-display mt-4 text-[clamp(3.5rem,10vw,9rem)] leading-[0.95] tracking-[-0.02em]">
             Noah
             <br />
             Santoni
           </h1>
-          <div data-intro className="hero-rule mt-6 h-[3px] w-full max-w-[34rem] origin-left bg-tomato" aria-hidden />
-          <p data-intro className="hero-detail f-display caps mt-8 text-[clamp(1.05rem,1.6vw,1.42rem)]">
-            Connector · Cook · AI &amp; growth speaker
+          <div data-intro className="hero-rule mt-5 h-[3px] w-full max-w-[34rem] origin-left bg-tomato" aria-hidden />
+          <p data-intro className="hero-detail f-display caps mt-6 text-[clamp(1.05rem,1.6vw,1.42rem)]">
+            Connector · Cook · <br className="sm:hidden" />
+            AI &amp; growth speaker
           </p>
-          <p data-intro className="hero-detail mt-5 max-w-[34rem] text-[clamp(1.1rem,1.5vw,1.33rem)] leading-relaxed text-smoke">
+          <p data-intro className="hero-detail mt-4 max-w-[34rem] text-[clamp(1.05rem,1.5vw,1.33rem)] leading-relaxed text-smoke">
             Train, plane or bus, I'll find someone to talk to. More often than not, an introduction comes out of it.
           </p>
-          <p data-intro className="hero-detail f-ticket mt-6 text-[15px] text-smoke">
-            Head of Growth at GroundCtrl · Founder at Born &amp; Brand
-          </p>
-          <div data-intro className="hero-detail mt-10 flex flex-wrap items-center gap-3">
+          <div data-intro className="hero-detail mt-7 flex flex-wrap items-center gap-3 md:mt-8">
             <a href="#reserve" className="btn btn-primary">
-              Book Noah to speak
+              {BOOK_LABEL}
             </a>
             <a href="#menu" className="btn btn-secondary">
               Read the menu <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
@@ -108,11 +107,11 @@ export default function Hero() {
 
         <figure data-intro className="hero-print md:col-span-5">
           <div className="border border-char bg-cloth p-2.5">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-linen">
+            <div className="relative aspect-[6/7] overflow-hidden rounded-[2px] bg-linen">
               <div className="hero-photo absolute inset-0">
                 <Image
-                  src="/events/nextjsconference.jpeg"
-                  alt="Noah Santoni speaking on stage at a Next.js Conf watch party in London"
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
                   fill
                   loading="eager"
                   fetchPriority="high"
@@ -123,8 +122,8 @@ export default function Hero() {
             </div>
           </div>
           <figcaption className="f-ticket mt-3 flex justify-between gap-4 text-[14px] text-smoke">
-            <span>Next.js Conf, London</span>
-            <span>On stage</span>
+            <span>{heroPhoto.caption}</span>
+            <span>{heroPhoto.captionRight}</span>
           </figcaption>
         </figure>
       </div>

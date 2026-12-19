@@ -43,7 +43,7 @@ OKLCH, 60-30-10: tablecloth white (60), char ink (30), tomato (10). The evening 
 | accent on evening | `--color-ember` | oklch(0.76 0.13 45) |
 | success / warning / error | `--color-basil` / `--color-saffron` / `--color-tomato` | oklch(0.5 0.11 145) / oklch(0.78 0.14 80) / tomato |
 
-No indigo or violet. No gradients. Tomato is never the only signal.
+No indigo or violet. No gradients. Tomato is never the only signal. The evening (wine) is the dark surface used mid-page for House specials and again for the reservation and footer; it is a designed rhythm break, not a theme switch.
 
 ## Spacing, radius, shadow
 
@@ -88,7 +88,7 @@ No indigo or violet. No gradients. Tomato is never the only signal.
 
 ## Dark mode (if in scope)
 
-- Not a theme switch. The "evening" sections (reservation, footer) are a designed dark surface: wine, not black; candle, not white; ember accent.
+- Not a theme switch. The "evening" surfaces (House specials, the reservation, the footer, and the closing block on `/speaking`) are a designed dark surface: wine, not black; candle, not white; ember accent.
 
 ## Accessibility
 
@@ -104,6 +104,14 @@ Defined in `app/globals.css` under "Supper club tokens" as Tailwind v4 `@theme` 
 
 ## Slop audit
 
+**2026-12-19, v2: 8.5/10** (rendered at 1440, 1366×768, 1024, 768 and 390 in a headless browser).
+
+- **Fixed from v1 audit:** eyebrow budget cut from 9 ticket labels to 2 (hero kicker + menu card label). Section headers no longer share one 8/4 split: Seating is stacked, Career is a sticky two-column editorial layout, Specials is an evening board split into Awards and Results, Carte is a plain definition list with one section link, Spots keeps the only left-heading/right-list split. Hero fits the first viewport (1366×768: CTA bottom 665px, figure bottom 731px) with six text elements cut to five. Booking intent has one label: `Book Noah to speak`. Services are plain text with one real link instead of six labels pointing at one URL. Host no longer repeats the hero anecdote. Mobile menu card clipping fixed (type stacks under the title below `sm`). Reserve rows stack on mobile. Bill reveals from the top by clip (desktop only; fully printed on mobile, tablet and reduced motion). Font payload cut from 10 families to 3 (Fraunces, Schibsted Grotesk, Courier Prime). Metadata, OG card (`public/og/supper-club.png`, 1200×630) and footer year refreshed.
+- **Proof:** Menu events carry real dates, venues and audiences. Photo strip uses the 4 real event photographs with unique captions and alt text. `/speaking` is rebuilt as the full programme (8 real engagements, dates, audiences, descriptions, photos) with a print / save-as-PDF action, linked from Menu and the footer. Vercel v0 post screenshot lives there, not in the photo strip.
+- **Pass:** no indigo, gradients, glass, glows or marquees. Display face is Fraunces (roman), not an italic-serif hero or a banned face. Two radii, no shadows. One signature move. Page height 8,637px desktop / 11,394px mobile (from 9,810 / 12,822). One layout family per section. Accessibility gate passes: all text pairs AA or better (computed contrast 6.85:1 to 17:1 on light, ember on wine 7.49:1, candle on wine 14.49:1). 2px tomato focus ring, ember on evening. Skip link. 44px targets. Mobile menu renders only when open, takes focus and closes on Escape. Accordion panels `inert` when closed. Reduced motion skips Anime.js and shows final state. Overflows: none at 390 / 768 / 1024 / 1280 / 1366 / 1440.
+- **Known minor:** ticket kicker labels sit above the other utility headings (`Awards`, `Results`, `AT A GLANCE` on /speaking) in the same house style; Seating base lines take 900ms to draw on first view (kept, it is the signature); Google in the seating plan is type-only (the supplied asset is only the G mark); workshop line still repeated only once now (Carte).
+- **Design-system notes:** `html, body { overflow-x: clip }` (not `hidden`) so the sticky Career column works; Lenis does not block keyboard activation of buttons in production.
+
 **2026-12-17, v1: 8.5/10** (rendered at 1440px and 390px in a headless browser).
 
 - **Pass:** no indigo, gradients, glass, glows or marquees. Display face is Fraunces (roman), not an italic-serif hero or a banned face. Two radii, no shadows. One signature move. Template structure refused (wireframe check: invitation split, bordered menu card, story and bill, radial seating plan, accordion, specials board, two-column carte, spots list, evening footer).
@@ -112,6 +120,7 @@ Defined in `app/globals.css` under "Supper club tokens" as Tailwind v4 `@theme` 
 
 ## Changelog
 
+- 2026-12-19: v2 polish pass. Hero/section diet, one booking label (`Book Noah to speak`), real dates/audiences/captions in Menu, captioned 4-photo strip, Host copy dedupe + top-anchored bill reveal, persistent host + type-only guests in Seating, sticky two-column Career, wine evening House specials (Awards / Results), plain-text Carte, stacked mobile Reserve rows, 3 fonts only, new metadata + generated OG card, `/speaking` rebuilt as printable full programme. Page height cut 12% / 11%. Added v2 audit.
 - 2026-12-17: v1.1. Display face changed from Bodoni Moda to Fraunces for legibility. Added the hero load timeline. Added guest logos to the seating plan (RAION SAIF and GroundCtrl still show their names).
 - 2026-12-17: v1 audit 8.5/10. Fixed: CSS layer order (buttons now in `@layer components`), seat-geometry hydration mismatch, evening primary button contrast (ember on wine), career toggle icon, heading widths.
 - 2026-12-17: v1. Supper club direction from discovery (convivial, generous, sharp, worldly, unhurried). Replaces the flight-log design (branch `rethink-animejs`).

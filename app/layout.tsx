@@ -1,59 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { Roboto, Libre_Baskerville, Alex_Brush, Oswald, Instrument_Serif, Inter_Tight, JetBrains_Mono, Fraunces, Schibsted_Grotesk, Courier_Prime } from "next/font/google"
+import { Fraunces, Schibsted_Grotesk, Courier_Prime } from "next/font/google"
 import DevEditor from "@/components/dev-editor"
 import SmoothScroll from "@/components/smooth-scroll"
 import "./globals.css"
-
-const roboto = Roboto({
-  weight: ["300", "400", "500", "700", "900"],
-  subsets: ["latin"],
-  variable: "--font-roboto",
-  display: "swap",
-})
-
-const alexBrush = Alex_Brush({
-  weight: ["400"],
-  subsets: ["latin"],
-  variable: "--font-alex-brush",
-  display: "swap",
-})
-
-const libreBaskerville = Libre_Baskerville({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-libre-baskerville",
-  display: "swap",
-})
-
-const oswald = Oswald({
-  weight: ["300", "400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-oswald",
-  display: "swap",
-})
-
-const instrument = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  variable: "--font-instrument",
-  display: "swap",
-})
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-intertight",
-  display: "swap",
-})
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-})
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -75,30 +26,43 @@ const courier = Courier_Prime({
   display: "swap",
 })
 
+const SITE_TITLE = "Noah Santoni · Supper Club"
+const SITE_DESCRIPTION =
+  "An evening with Noah Santoni: connector, cook and AI & growth speaker. Head of Growth at GroundCtrl, founder of Born & Brand. Book Noah to speak."
+const OG_ALT =
+  "An evening with Noah Santoni · Connector · Cook · AI & growth speaker, with a photo of Noah on the mic at a London AI event"
+
 export const metadata: Metadata = {
-  title: "Noah Santoni - AI Innovation & Growth Leader",
-  description:
-    "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
+  metadataBase: new URL("https://www.noahsantoni.com"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: "Noah Santoni - AI Innovation & Growth Leader",
-    description:
-      "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    siteName: "Noah Santoni",
     type: "website",
     images: [
       {
-        url: "/spacesuit/visor-off.png",
-        width: 1024,
-        height: 1024,
-        alt: "Noah Santoni - Cracked Noah",
+        url: "/og/supper-club.png",
+        width: 1200,
+        height: 630,
+        alt: OG_ALT,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Noah Santoni - AI Innovation & Growth Leader",
-    description:
-      "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
-    images: ["/spacesuit/visor-off.png"],
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og/supper-club.png",
+        width: 1200,
+        height: 630,
+        alt: OG_ALT,
+      },
+    ],
   },
   icons: {
     icon: [
@@ -127,7 +91,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`font-sans antialiased ${roboto.variable} ${libreBaskerville.variable} ${alexBrush.variable} ${oswald.variable} ${instrument.variable} ${interTight.variable} ${jetbrains.variable} ${fraunces.variable} ${schibsted.variable} ${courier.variable}`}
+        className={`font-sans antialiased ${fraunces.variable} ${schibsted.variable} ${courier.variable}`}
       >
         <DevEditor />
         <SmoothScroll>{children}</SmoothScroll>

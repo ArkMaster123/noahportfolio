@@ -178,7 +178,7 @@ export const guests: Guest[] = [
   { name: "RAION SAIF", relation: "Invited to Gibraltar, leading 25 elite global talent" },
   { name: "GroundCtrl", relation: "Head of Growth, Jul 2025 – Present" },
   { name: "Eli Lilly", relation: "Consulting client, Born & Brand", wordmark: true, logos: [{ src: "/logos/eli-lilly.svg", w: 57, h: 31 }] },
-  { name: "Google", relation: "Enterprise client, Whataidea", wordmark: true, logos: [{ src: "/logos/google.svg", w: 18, h: 18 }] },
+  { name: "Google", relation: "Enterprise client, Whataidea" },
   { name: "Crowdstrike", relation: "Enterprise client, Whataidea", wordmark: true, logos: [{ src: "/logos/crowdstrike.svg", w: 103, h: 19 }] },
   { name: "BAE Systems", relation: "Enterprise client, Whataidea", wordmark: true, logos: [{ src: "/logos/bae-systems-mono.svg", w: 110, h: 17 }] },
   { name: "PepsiCo", relation: "Enterprise account, Euromonitor", wordmark: true, logos: [{ src: "/logos/pepsico.svg", w: 91, h: 21 }] },

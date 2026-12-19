@@ -10,13 +10,14 @@ export default function Host() {
   useEffect(() => {
     const scope = createScope({
       root: ref,
-      mediaQueries: { reduce: "(prefers-reduced-motion: reduce)" },
+      mediaQueries: { reduce: "(prefers-reduced-motion: reduce)", desktop: "(min-width: 1024px)" },
     }).add((self) => {
-      if (self?.matches.reduce) return
-      // The bill prints out of its slot as it scrolls into view.
+      // Reduced motion, mobile and tablet keep the bill fully printed.
+      if (!self || self.matches.reduce || !self.matches.desktop) return
+      // The bill prints out of its slot, top down, as it scrolls into view.
       animate(".bill-paper", {
         id: "Bill print",
-        y: { from: "-72%", to: "0%" },
+        clipPath: { from: "inset(0% 0% 100% 0%)", to: "inset(0% 0% 0% 0%)" },
         ease: "linear",
         autoplay: onScroll({
           id: "Bill print observer",
@@ -31,34 +32,27 @@ export default function Host() {
   }, [])
 
   return (
-    <section id="host" ref={ref} className="py-24 md:py-36">
-      <div className="mx-auto grid max-w-[84rem] gap-16 px-5 md:grid-cols-12 md:gap-10 md:px-10">
-        <div className="md:col-span-7">
-          <p className="f-ticket caps text-[15px] text-tomato">The host</p>
-          <h2 className="f-display mt-5 text-[clamp(1.9rem,3.6vw,2.6rem)] leading-[1.15]">
-            Transforming complex AI into real business value. From startups to FTSE 100 companies.
+    <section id="host" ref={ref} className="py-20 md:py-28">
+      <div className="mx-auto grid max-w-[84rem] gap-5 px-5 md:gap-8 md:px-10 lg:grid-cols-12 lg:items-start lg:gap-10">
+        <div className="lg:col-span-7 lg:pt-2">
+          <h2 className="f-display max-w-[13em] text-[clamp(2rem,4vw,3.4rem)] leading-[1.08]">
+            What I'm really about is connecting people.
           </h2>
-          <div className="mt-8 max-w-[38rem] space-y-5 text-[clamp(1.05rem,1.3vw,1.2rem)] leading-relaxed">
-            <p>
-              What I'm really about is connecting people. Train, plane or bus, I'll find someone random to chat to, and
-              more often than not an introduction comes out of it.
-            </p>
-            <p className="text-smoke">
-              From enterprise sales at Google and BAE Systems to founding AI companies and keynoting Vercel's NextJS
-              Conference. Nine years of transforming businesses, now building AI products, automations, and growth
-              strategies that turn complexity into commercial results.
-            </p>
-          </div>
+          <p className="mt-4 max-w-[35rem] text-[clamp(1.02rem,1.25vw,1.2rem)] leading-[1.6] text-char md:mt-7 md:leading-relaxed">
+            From enterprise sales at Google and BAE Systems to founding AI companies and keynoting Vercel's Next.js
+            Conference. Nine years of transforming businesses, now building AI products, automations, and growth
+            strategies that turn complexity into commercial results.
+          </p>
         </div>
 
-        <div className="md:col-span-5 md:pl-6">
-          <div className="bill-slot relative mx-auto max-w-[24rem] overflow-hidden pt-3">
+        <div className="lg:col-span-5 lg:pl-4 xl:pl-8">
+          <div className="bill-slot relative max-w-[24rem] overflow-hidden pt-3 lg:ml-auto">
             <div className="absolute inset-x-0 top-0 z-10 h-3 rounded-[2px] bg-char" aria-hidden />
-            <div className="bill-paper f-ticket border border-t-0 border-rule bg-cloth px-7 pb-8 pt-7 text-[15px]">
+            <div className="bill-paper f-ticket border border-t-0 border-rule bg-cloth px-6 pb-4 pt-4 text-[15px] md:px-7 md:pb-8 md:pt-7">
               <p className="caps text-center text-[16px] font-bold">The bill</p>
               <p className="mt-1 text-center text-smoke">Table 1 · Noah Santoni</p>
-              <div className="my-5 border-t border-dashed border-char/40" />
-              <dl className="space-y-3">
+              <div className="my-3 border-t border-dashed border-char/40 md:my-5" />
+              <dl className="space-y-2.5 md:space-y-3">
                 {stats.map((s) => (
                   <div key={s.label} className="flex items-baseline gap-2">
                     <dt>{s.label}</dt>
@@ -67,7 +61,7 @@ export default function Host() {
                   </div>
                 ))}
               </dl>
-              <div className="my-5 border-t border-dashed border-char/40" />
+              <div className="my-3 border-t border-dashed border-char/40 md:my-5" />
               <p className="text-center text-smoke">Service included · thank you</p>
             </div>
           </div>
