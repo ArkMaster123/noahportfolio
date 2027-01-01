@@ -14,7 +14,7 @@ export default function ComponentsArchivePage() {
       {/* Archive Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-md border-b border-white/10 p-4 flex justify-between items-center">
         <h1 className="text-xl font-bold text-lorenzo-accent">COMPONENTS ARCHIVE</h1>
-        <Link href="/" className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded text-sm transition-colors">
+        <Link href="/work" className="px-4 py-2 bg-white/10 hover:bg-white/20 rounded text-sm transition-colors">
           Back to Home
         </Link>
       </header>

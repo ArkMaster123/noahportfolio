@@ -636,7 +636,7 @@ export default function YearWrapped() {
             </motion.p>
             <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-4">
               <Link
-                href="/"
+                href="/work"
                 className="px-8 py-4 bg-black text-white rounded-full font-semibold hover:scale-105 transition-transform"
               >
                 View Portfolio
@@ -672,7 +672,7 @@ export default function YearWrapped() {
       {/* Navigation */}
       <div className="fixed top-6 left-6 z-50 flex items-center gap-4">
         <Link
-          href="/"
+          href="/work"
           className="w-12 h-12 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors"
         >
           <Home className="w-5 h-5" />

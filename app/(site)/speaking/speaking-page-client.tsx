@@ -141,7 +141,7 @@ export default function SpeakingPageClient() {
               transition={{ duration: 0.4 }}
             >
               <Link
-                href="/"
+                href="/work"
                 className="inline-flex items-center gap-2 text-white/40 hover:text-lorenzo-accent text-sm font-bold uppercase tracking-widest transition-colors mb-10"
               >
                 <ArrowLeft className="w-4 h-4" />
