@@ -101,7 +101,7 @@ export default function SpeakingSection() {
             solutions.
           </p>
           <a
-            href="mailto:noah.santoni@gmail.com"
+            href="mailto:bornandbrand@gmail.com"
             className="inline-flex items-center gap-2 text-lorenzo-dark font-bold uppercase tracking-wider hover:text-lorenzo-accent transition-colors"
           >
             <Mic className="w-4 h-4" />

@@ -52,7 +52,7 @@ export default function SocialSection() {
               Born & Brand
             </a>
             <a
-              href="mailto:noah@bornandbrand.com"
+              href="mailto:bornandbrand@gmail.com"
               className="flex items-center gap-3 bg-lorenzo-accent text-lorenzo-dark px-6 py-4 rounded-2xl font-bold uppercase text-sm hover:scale-105 transition-transform duration-300"
             >
               <Mail className="w-5 h-5" />

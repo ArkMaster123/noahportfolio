@@ -61,11 +61,11 @@ export default function Footer() {
                 <ArrowUpRight className="w-3 h-3" />
               </a>
               <a
-                href="mailto:noah@bornandbrand.com"
+                href="mailto:bornandbrand@gmail.com"
                 className="flex items-center gap-2 text-white hover:text-lorenzo-accent transition-colors text-sm"
               >
                 <Mail className="w-4 h-4" />
-                noah@bornandbrand.com
+                bornandbrand@gmail.com
               </a>
             </div>
           </div>
