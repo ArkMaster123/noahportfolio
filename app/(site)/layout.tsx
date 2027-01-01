@@ -38,11 +38,11 @@ const oswald = Oswald({
 export const metadata: Metadata = {
   title: "Noah Santoni - AI Innovation & Growth Leader",
   description:
-    "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
+    "Senior Consultant @ Invuse | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
   openGraph: {
     title: "Noah Santoni - AI Innovation & Growth Leader",
     description:
-      "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
+      "Senior Consultant @ Invuse | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
     type: "website",
     images: [
       {
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Noah Santoni - AI Innovation & Growth Leader",
     description:
-      "Head of Growth @ GroundCtrl | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
+      "Senior Consultant @ Invuse | Founder @ Born & Brand | Transforming businesses with AI, MVPs, and strategic growth solutions.",
     images: ["/spacesuit/visor-off.png"],
   },
   icons: {

@@ -31,11 +31,11 @@ export default function About() {
         <p className="lead">Got a hard problem? Good. I build the fix. Then I explain it so everyone gets it.</p>
       </section>
 
-      <section className="story torn" aria-labelledby="story-title">
+      <section className="story wins-line torn" aria-labelledby="story-title">
         <h2 className="shout" id="story-title">
           Hard things I made work
         </h2>
-        <ol>
+        <ol className="zigzag">
           {wins.map((w) => (
             <li key={w.img}>
               <img src={`/comic/win-${w.img}.webp`} width={960} height={720} alt={w.alt} loading="lazy" />

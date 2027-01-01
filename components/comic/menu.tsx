@@ -3,7 +3,7 @@
 import { useRef } from "react"
 import { tiktok } from "./site"
 
-// Full page loads on purpose: /work and /2025-wrapped use a different root layout.
+// Full page loads on purpose: /2025-wrapped uses a different root layout.
 const links = [
   { href: "/", label: "Home" },
   { href: "/#skills", label: "Free skills" },
