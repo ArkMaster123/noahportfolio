@@ -128,7 +128,7 @@ export default function Work() {
       <section className="plain torn" id="about">
         <h2 className="shout">Transforming complex AI into real business value. From startups to FTSE 100 companies.</h2>
         <p>
-          From enterprise sales at Google and BAE Systems to founding AI companies and keynoting Vercel&apos;s NextJS
+          From enterprise sales to Google and BAE Systems to founding AI companies and keynoting Vercel&apos;s NextJS
           Conference. Nine years of transforming businesses, now building AI products, automations, and growth strategies
           that turn complexity into commercial results.
         </p>
