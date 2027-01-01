@@ -2,6 +2,8 @@ import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
 import { Atkinson_Hyperlegible, Bangers } from "next/font/google"
+import Footer from "@/components/comic/footer"
+import Menu from "@/components/comic/menu"
 import "./comic.css"
 
 const bangers = Bangers({ weight: "400", subsets: ["latin"], variable: "--font-shout", display: "swap" })
@@ -37,7 +39,9 @@ export default function ComicLayout({ children }: Readonly<{ children: React.Rea
   return (
     <html lang="en-GB">
       <body className={`${bangers.variable} ${atkinson.variable}`}>
+        <Menu />
         {children}
+        <Footer />
         <Analytics />
       </body>
     </html>

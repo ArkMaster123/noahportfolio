@@ -130,8 +130,8 @@ export default function Header() {
               }}
               className="text-center"
             >
-              <motion.ul className="space-y-6 text-4xl md:text-6xl font-black uppercase text-white">
-                {["ABOUT", "EXPERIENCE", "ACHIEVEMENTS", "SERVICES", "SPEAKING", "2025 WRAPPED", "CONTACT"].map(
+              <motion.ul className="space-y-4 text-4xl md:text-5xl font-black uppercase text-white">
+                {["HOME", "ABOUT", "EXPERIENCE", "ACHIEVEMENTS", "SERVICES", "SPEAKING", "2025 WRAPPED", "CONTACT"].map(
                   (item) => (
                     <motion.li
                       key={item}
@@ -140,7 +140,14 @@ export default function Header() {
                         closed: { opacity: 0, y: 20, rotate: -5 },
                       }}
                     >
-                      {item === "2025 WRAPPED" ? (
+                      {item === "HOME" ? (
+                        <a
+                          href="/"
+                          className="inline-block hover:text-lorenzo-accent transition-colors duration-300 hover:scale-110 transform"
+                        >
+                          {item}
+                        </a>
+                      ) : item === "2025 WRAPPED" ? (
                         <Link
                           href="/2025-wrapped"
                           className="inline-flex items-center gap-3 hover:text-lorenzo-accent transition-colors duration-300 hover:scale-110 transform"
