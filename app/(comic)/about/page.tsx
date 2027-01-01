@@ -73,7 +73,7 @@ export default function About() {
         <h2 className="shout">Your turn</h2>
         <p>What are you stuck on? Free 30 minutes. You leave with your next step.</p>
         <a className="button button-quiet" href={bookingHref}>
-          Ask for 30 minutes
+          Book my 30 minutes
         </a>
       </section>
     </main>

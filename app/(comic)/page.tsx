@@ -57,7 +57,7 @@ export default function Home() {
           </h2>
           <p>Free 30 minutes. Show me what you&apos;re making. We&apos;ll find your next step.</p>
           <a className="button button-quiet" href={bookingHref}>
-            Ask for 30 minutes
+            Book my 30 minutes
           </a>
           <p className="small">
             Or email <a href={`mailto:${email}`}>{email}</a>
