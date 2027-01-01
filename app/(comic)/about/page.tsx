@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 // Dates come from the CV on /work. Wins without a known date get a word instead.
 const wins = [
   { img: "night", tag: "2 years of nights", title: "I learned this after work", text: "Sales job by day. Code and AI every night. Then I quit.", alt: "Noah coding at a small desk late at night" },
-  { img: "bigapp", tag: "2023", title: "Google Cloud used my app", text: "So did CrowdStrike and BAE Systems. I built it. I sold it.", alt: "Three giant office towers queue at Noah's little shop" },
+  { img: "bigapp", tag: "2023", title: "Google Cloud used my app", text: "So did CrowdStrike and BAE Systems. I built it. I sold it.", alt: "Noah shows a laptop-shaped shop to two giant smiling office towers" },
   { img: "plane", tag: "March 2024", title: "I got flown to Gibraltar", text: "RAION picked 25 people to talk about AI. I was one.", alt: "Noah on plane steps, looking at the Rock of Gibraltar" },
   { img: "brain", tag: "2024", title: "I cloned a doctor's brain", text: "Seriously. 4 years of his know-how, in an AI he can ask.", alt: "A doctor wired up to a glowing brain in a jar" },
   { img: "lab", tag: "2024", title: "Eli Lilly hired me", text: "A drug giant. They could have asked anyone.", alt: "A scientist shakes Noah's hand at a big lab door" },
@@ -38,7 +38,7 @@ export default function About() {
         <ol>
           {wins.map((w) => (
             <li key={w.img}>
-              <img src={`/comic/win-${w.img}.webp`} width={900} height={600} alt={w.alt} loading="lazy" />
+              <img src={`/comic/win-${w.img}.webp`} width={960} height={720} alt={w.alt} loading="lazy" />
               <div>
                 <span className="shout when">{w.tag}</span>
                 <h3 className="shout">{w.title}</h3>
