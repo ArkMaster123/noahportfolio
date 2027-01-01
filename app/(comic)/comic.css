@@ -93,6 +93,8 @@ main {
 }
 
 .hero {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   height: clamp(600px, 100svh, 760px);
@@ -113,7 +115,7 @@ main {
   -webkit-text-stroke: 10px var(--ink);
   paint-order: stroke fill;
   filter: drop-shadow(0 5px 0 var(--ink));
-  animation: slam 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: slam 0.33s 0.5s steps(4) both;
 }
 
 .hero-title span {
@@ -135,7 +137,7 @@ main {
   left: 2%;
   width: 45%;
   max-width: none;
-  animation: slam 0.35s 0.12s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: slam 0.33s 0.6s steps(4) both;
 }
 
 .hero-robot {
@@ -144,7 +146,7 @@ main {
   bottom: -18px;
   width: 53%;
   max-width: none;
-  animation: slam 0.35s 0.24s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: slam 0.33s 0.7s steps(4) both;
 }
 
 .meh {
@@ -160,7 +162,7 @@ main {
   font-size: 1.7rem;
   clip-path: var(--burst);
   --burst: polygon(50% 0, 59% 16%, 76% 5%, 77% 23%, 98% 22%, 87% 40%, 100% 54%, 85% 63%, 92% 84%, 72% 79%, 64% 97%, 51% 82%, 35% 100%, 31% 80%, 9% 87%, 16% 66%, 0 56%, 14% 42%, 3% 22%, 24% 24%, 27% 4%, 42% 17%);
-  animation: slam 0.3s 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: slam 0.25s 1s steps(4) both;
 }
 
 .meh::before {
@@ -175,7 +177,7 @@ main {
 .hero-strip {
   position: relative;
   z-index: 2;
-  padding: 16px 20px 30px;
+  padding: 16px 20px 50px;
   border-top: 5px solid var(--yellow);
   background: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.3px, transparent 1.6px) 0 0 / 7px 7px, var(--navy);
   color: #fff;
@@ -190,11 +192,104 @@ main {
   margin-bottom: 18px;
 }
 
+/* The opening: a sheet of paper is ripped down the middle to show the page. */
+.rip {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.rip i {
+  position: absolute;
+  inset: -4% 0;
+  background: #fff;
+  filter: drop-shadow(0 0 10px rgb(20 20 26 / 0.5));
+}
+
+.rip i::before {
+  position: absolute;
+  inset: 0;
+  background: var(--dots), var(--cream);
+  content: "";
+}
+
+.rip-left {
+  clip-path: polygon(0 0, 50.0% 0.0%, 47.9% 1.4%, 49.2% 2.9%, 50.1% 4.3%, 50.0% 5.8%, 48.2% 7.2%, 50.1% 8.7%, 52.1% 10.1%, 52.1% 11.6%, 52.0% 13.0%, 50.2% 14.5%, 47.0% 15.9%, 46.3% 17.4%, 47.1% 18.8%, 44.5% 20.3%, 46.7% 21.7%, 45.2% 23.2%, 43.8% 24.6%, 42.0% 26.1%, 45.7% 27.5%, 47.5% 29.0%, 50.0% 30.4%, 50.7% 31.9%, 47.7% 33.3%, 46.8% 34.8%, 46.9% 36.2%, 44.7% 37.7%, 47.9% 39.1%, 47.2% 40.6%, 45.1% 42.0%, 47.4% 43.5%, 45.2% 44.9%, 48.2% 46.4%, 48.0% 47.8%, 48.5% 49.3%, 47.6% 50.7%, 47.6% 52.2%, 45.8% 53.6%, 43.0% 55.1%, 45.8% 56.5%, 44.4% 58.0%, 46.5% 59.4%, 44.8% 60.9%, 48.1% 62.3%, 50.8% 63.8%, 52.4% 65.2%, 53.9% 66.7%, 54.2% 68.1%, 55.4% 69.6%, 52.7% 71.0%, 52.4% 72.5%, 54.3% 73.9%, 52.1% 75.4%, 54.7% 76.8%, 56.9% 78.3%, 55.9% 79.7%, 54.7% 81.2%, 53.8% 82.6%, 52.6% 84.1%, 54.7% 85.5%, 53.5% 87.0%, 51.0% 88.4%, 49.5% 89.9%, 50.2% 91.3%, 51.4% 92.8%, 51.0% 94.2%, 50.7% 95.7%, 50.5% 97.1%, 50.4% 98.6%, 50.0% 100.0%, 0 100%);
+  transform-origin: 0 100%;
+  animation: rip-left 0.6s 0.2s steps(7) both;
+}
+
+.rip-left::before {
+  clip-path: polygon(0 0, 47.8% 0.0%, 45.4% 1.4%, 46.6% 2.9%, 47.2% 4.3%, 47.5% 5.8%, 45.3% 7.2%, 49.1% 8.7%, 50.2% 10.1%, 49.2% 11.6%, 49.7% 13.0%, 47.4% 14.5%, 45.7% 15.9%, 44.4% 17.4%, 45.6% 18.8%, 42.4% 20.3%, 44.6% 21.7%, 44.2% 23.2%, 42.3% 24.6%, 40.4% 26.1%, 42.8% 27.5%, 44.9% 29.0%, 48.7% 30.4%, 48.2% 31.9%, 46.4% 33.3%, 44.5% 34.8%, 45.7% 36.2%, 43.7% 37.7%, 45.1% 39.1%, 45.7% 40.6%, 43.7% 42.0%, 44.5% 43.5%, 42.5% 44.9%, 46.6% 46.4%, 45.1% 47.8%, 46.4% 49.3%, 45.2% 50.7%, 46.2% 52.2%, 42.9% 53.6%, 40.7% 55.1%, 42.9% 56.5%, 41.6% 58.0%, 44.9% 59.4%, 43.1% 60.9%, 46.8% 62.3%, 49.5% 63.8%, 51.2% 65.2%, 52.3% 66.7%, 52.0% 68.1%, 54.4% 69.6%, 50.3% 71.0%, 50.7% 72.5%, 52.7% 73.9%, 49.5% 75.4%, 52.8% 76.8%, 55.3% 78.3%, 54.0% 79.7%, 52.3% 81.2%, 52.7% 82.6%, 49.7% 84.1%, 53.7% 85.5%, 51.0% 87.0%, 48.3% 88.4%, 48.4% 89.9%, 47.6% 91.3%, 49.6% 92.8%, 48.9% 94.2%, 49.7% 95.7%, 49.4% 97.1%, 49.0% 98.6%, 47.1% 100.0%, 0 100%);
+}
+
+.rip-right {
+  clip-path: polygon(100% 0, 50.0% 0.0%, 47.9% 1.4%, 49.2% 2.9%, 50.1% 4.3%, 50.0% 5.8%, 48.2% 7.2%, 50.1% 8.7%, 52.1% 10.1%, 52.1% 11.6%, 52.0% 13.0%, 50.2% 14.5%, 47.0% 15.9%, 46.3% 17.4%, 47.1% 18.8%, 44.5% 20.3%, 46.7% 21.7%, 45.2% 23.2%, 43.8% 24.6%, 42.0% 26.1%, 45.7% 27.5%, 47.5% 29.0%, 50.0% 30.4%, 50.7% 31.9%, 47.7% 33.3%, 46.8% 34.8%, 46.9% 36.2%, 44.7% 37.7%, 47.9% 39.1%, 47.2% 40.6%, 45.1% 42.0%, 47.4% 43.5%, 45.2% 44.9%, 48.2% 46.4%, 48.0% 47.8%, 48.5% 49.3%, 47.6% 50.7%, 47.6% 52.2%, 45.8% 53.6%, 43.0% 55.1%, 45.8% 56.5%, 44.4% 58.0%, 46.5% 59.4%, 44.8% 60.9%, 48.1% 62.3%, 50.8% 63.8%, 52.4% 65.2%, 53.9% 66.7%, 54.2% 68.1%, 55.4% 69.6%, 52.7% 71.0%, 52.4% 72.5%, 54.3% 73.9%, 52.1% 75.4%, 54.7% 76.8%, 56.9% 78.3%, 55.9% 79.7%, 54.7% 81.2%, 53.8% 82.6%, 52.6% 84.1%, 54.7% 85.5%, 53.5% 87.0%, 51.0% 88.4%, 49.5% 89.9%, 50.2% 91.3%, 51.4% 92.8%, 51.0% 94.2%, 50.7% 95.7%, 50.5% 97.1%, 50.4% 98.6%, 50.0% 100.0%, 100% 100%);
+  transform-origin: 100% 100%;
+  animation: rip-right 0.6s 0.2s steps(7) both;
+}
+
+.rip-right::before {
+  clip-path: polygon(100% 0, 51.4% 0.0%, 50.4% 1.4%, 52.1% 2.9%, 53.0% 4.3%, 51.7% 5.8%, 49.9% 7.2%, 52.2% 8.7%, 54.7% 10.1%, 53.3% 11.6%, 54.5% 13.0%, 52.8% 14.5%, 49.7% 15.9%, 47.4% 17.4%, 50.0% 18.8%, 45.7% 20.3%, 48.4% 21.7%, 47.4% 23.2%, 46.6% 24.6%, 43.7% 26.1%, 48.5% 27.5%, 49.5% 29.0%, 51.6% 30.4%, 52.4% 31.9%, 49.1% 33.3%, 47.9% 34.8%, 48.2% 36.2%, 47.0% 37.7%, 50.9% 39.1%, 48.5% 40.6%, 46.2% 42.0%, 50.4% 43.5%, 47.3% 44.9%, 50.0% 46.4%, 49.5% 47.8%, 50.7% 49.3%, 50.2% 50.7%, 49.5% 52.2%, 47.6% 53.6%, 44.2% 55.1%, 48.6% 56.5%, 45.4% 58.0%, 48.5% 59.4%, 47.5% 60.9%, 49.4% 62.3%, 53.2% 63.8%, 55.3% 65.2%, 56.2% 66.7%, 56.8% 68.1%, 56.6% 69.6%, 54.5% 71.0%, 53.7% 72.5%, 57.0% 73.9%, 53.7% 75.4%, 56.6% 76.8%, 59.9% 78.3%, 58.6% 79.7%, 57.7% 81.2%, 55.7% 82.6%, 54.6% 84.1%, 57.2% 85.5%, 55.4% 87.0%, 52.6% 88.4%, 51.3% 89.9%, 51.5% 91.3%, 53.1% 92.8%, 54.0% 94.2%, 53.6% 95.7%, 52.7% 97.1%, 52.4% 98.6%, 51.7% 100.0%, 100% 100%);
+}
+
+@keyframes rip-left {
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    transform: translateX(-75%) rotate(-16deg);
+  }
+}
+
+@keyframes rip-right {
+  99% {
+    visibility: visible;
+  }
+  to {
+    visibility: hidden;
+    transform: translateX(75%) rotate(16deg);
+  }
+}
+
+/* Sections are torn sheets laid over the one before. --sheet is the printed side. */
+.torn {
+  position: relative;
+  isolation: isolate;
+  margin-top: -32px;
+}
+
+.torn::before,
+.torn::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sheet);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: url("/comic/tear-edge.svg") 0 0 / 900px 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat;
+  mask: url("/comic/tear-edge.svg") 0 0 / 900px 32px repeat-x, linear-gradient(#000 0 0) 0 31px / 100% 100% no-repeat;
+}
+
+.torn::after {
+  z-index: -2;
+  height: 40px;
+  background: #fff;
+  -webkit-mask-image: url("/comic/tear-fibre.svg"), linear-gradient(#000 0 0);
+  mask-image: url("/comic/tear-fibre.svg"), linear-gradient(#000 0 0);
+}
+
 /* Pick your side: one panel cut in two by a slanted ink line. */
 .sides {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 44px 16px 52px;
+  --sheet: var(--cream);
+  padding: 60px 16px 84px;
+}
+
+.sides > * {
+  max-width: 528px;
+  margin-inline: auto;
 }
 
 .sides h2 {
@@ -309,7 +404,7 @@ main {
   border: 5px solid var(--ink);
   background: #fff;
   box-shadow: 7px 7px 0 var(--ink);
-  animation: slam 0.25s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation: slam 0.25s steps(4) both;
 }
 
 .tip-head {
@@ -339,8 +434,8 @@ main {
 
 /* Skills */
 .skills {
-  padding: 48px 16px 56px;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.3px, transparent 1.6px) 0 0 / 7px 7px, var(--navy);
+  padding: 66px 16px 88px;
+  --sheet: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.3px, transparent 1.6px) 0 0 / 7px 7px, var(--navy);
   color: #fff;
 }
 
@@ -516,7 +611,7 @@ summary {
 .follow {
   display: grid;
   justify-content: center;
-  padding: 48px 20px 52px;
+  padding: 66px 20px 84px;
   grid-template-columns: minmax(0, 480px);
   gap: 22px;
 }
@@ -525,6 +620,7 @@ summary {
 .who h2,
 .stage h2,
 .follow h2 {
+  text-wrap: balance;
   margin-bottom: 14px;
   font-size: 3rem;
 }
@@ -562,7 +658,7 @@ summary {
 }
 
 .stuck {
-  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 30%, var(--yellow) 0 12deg, #eab11c 12deg 24deg);
+  --sheet: var(--dots), repeating-conic-gradient(from 4deg at 50% 30%, var(--yellow) 0 12deg, #eab11c 12deg 24deg);
 }
 
 .stuck img {
@@ -574,12 +670,17 @@ summary {
   color: var(--ink);
 }
 
+.small a {
+  display: inline-block;
+  padding-block: 10px;
+}
+
 .small {
   font-size: 1.1rem;
 }
 
 .who {
-  padding-bottom: 44px;
+  --sheet: var(--cream);
 }
 
 .who-art {
@@ -598,7 +699,7 @@ summary {
 }
 
 .stage {
-  background: var(--dots), var(--green);
+  --sheet: var(--dots), var(--green);
   color: #fff;
 }
 
@@ -625,6 +726,7 @@ summary {
 }
 
 .follow {
+  --sheet: var(--cream);
   padding-bottom: 0;
 }
 
@@ -673,7 +775,7 @@ summary {
   .stage,
   .follow {
     align-items: center;
-    padding-block: 72px;
+    padding-block: 88px 104px;
     grid-template-columns: minmax(0, 440px) minmax(0, 480px);
     gap: 64px;
   }
@@ -700,11 +802,18 @@ summary {
     opacity: 0;
     scale: 1.5;
   }
+  1% {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .rip {
+    display: none;
   }
 
   *,

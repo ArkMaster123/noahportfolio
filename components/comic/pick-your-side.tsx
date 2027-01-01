@@ -29,7 +29,7 @@ export default function PickYourSide() {
   const [open, setOpen] = useState<string | null>(null)
 
   return (
-    <section className="sides" aria-labelledby="sides-title">
+    <section className="sides torn" aria-labelledby="sides-title">
       <h2 className="shout" id="sides-title">
         Pick your side
       </h2>

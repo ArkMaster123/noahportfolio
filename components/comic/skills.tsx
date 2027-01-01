@@ -28,7 +28,7 @@ const read = (id: string) => readFileSync(join(process.cwd(), "skills", id, "SKI
 
 export default function Skills() {
   return (
-    <section className="skills" id="skills" aria-labelledby="skills-title" tabIndex={-1}>
+    <section className="skills torn" id="skills" aria-labelledby="skills-title" tabIndex={-1}>
       <h2 className="shout" id="skills-title">
         3 free skills
       </h2>

@@ -7,6 +7,10 @@ export default function Home() {
     <>
       <main>
         <section className="hero">
+          <div className="rip" aria-hidden="true">
+            <i className="rip-left" />
+            <i className="rip-right" />
+          </div>
           <h1 className="shout hero-title">
             <span>Stop getting</span> <span>boring stuff</span> <span>from AI</span>
           </h1>
@@ -41,7 +45,7 @@ export default function Home() {
         <PickYourSide />
         <Skills />
 
-        <section className="stuck" aria-labelledby="stuck-title">
+        <section className="stuck torn" aria-labelledby="stuck-title">
           <img src="/comic/unfinished.webp" width={560} height={664} alt="A worried, half-built web page held up by scaffolding" loading="lazy" />
           <div>
             <h2 className="shout" id="stuck-title">
@@ -57,13 +61,14 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="who" aria-labelledby="who-title">
+        <section className="who torn" aria-labelledby="who-title">
           <div className="who-art">
             <img src="/comic/noah-real.webp" width={638} height={737} alt="Photo of Noah smiling at a SurreyDevs talk" loading="lazy" />
           </div>
           <div>
             <h2 className="shout" id="who-title">
-              Not technical? Nor was I
+              Not technical? <br />
+              Nor was I
             </h2>
             <p>I&apos;m Noah. I taught myself.</p>
             <p>Since then: video games, SaaS, market research, even legal tech.</p>
@@ -71,7 +76,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="stage" aria-labelledby="stage-title">
+        <section className="stage torn" aria-labelledby="stage-title">
           <figure>
             <img
               src="/comic/noah-stage.webp"
@@ -101,7 +106,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="follow" aria-labelledby="follow-title">
+        <section className="follow torn" aria-labelledby="follow-title">
           <img src="/comic/noah-point.webp" width={560} height={555} alt="Comic drawing of Noah pointing up" loading="lazy" />
           <div>
             <h2 className="shout" id="follow-title">
