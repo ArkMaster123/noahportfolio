@@ -1202,6 +1202,15 @@ summary {
 }
 
 @media (min-width: 900px) {
+  /* Same room for every blurb, so the copy buttons line up. */
+  .skill-words > p {
+    min-height: 3lh;
+  }
+
+  .skill h3 {
+    font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  }
+
   .skill-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
