@@ -3,16 +3,20 @@ import { bookingHref } from "@/components/comic/site"
 
 export const metadata: Metadata = {
   title: "About me | Noah Santoni",
-  description: "I'm Noah. I sold things for years, then taught myself to build with AI.",
+  description: "Got a hard problem? Noah builds the fix with AI, then explains it in plain words.",
 }
 
-// Facts come from the CV on /work.
-const story = [
-  { when: "2018", what: "I sold sports kit", text: "Pentland Brands, in team sports. I ran a £1M area." },
-  { when: "2020", what: "I looked after big names", text: "PepsiCo, Mondelez and Kellanova, at Euromonitor." },
-  { when: "2023", what: "I built my first AI tool", text: "Google, Crowdstrike and BAE Systems signed up. Then AI moved on, so I shut it down." },
-  { when: "2024", what: "I taught myself to code with AI", text: "I started Born & Brand. £100k+ in 12 months. I built flow.legal, a legal tech tool." },
-  { when: "Now", what: "I help businesses build with AI", text: "I'm Head of Growth at GroundCtrl. And I make games." },
+// Dates come from the CV on /work. Wins without a known date get a word instead.
+const wins = [
+  { img: "night", tag: "2 years of nights", title: "I learned this after work", text: "Sales job by day. Code and AI every night. Then I quit.", alt: "Noah coding at a small desk late at night" },
+  { img: "bigapp", tag: "2023", title: "Google Cloud used my app", text: "So did CrowdStrike and BAE Systems. I built it. I sold it.", alt: "Three giant office towers queue at Noah's little shop" },
+  { img: "plane", tag: "March 2024", title: "I got flown to Gibraltar", text: "RAION picked 25 people to talk about AI. I was one.", alt: "Noah on plane steps, looking at the Rock of Gibraltar" },
+  { img: "brain", tag: "2024", title: "I cloned a doctor's brain", text: "Seriously. 4 years of his know-how, in an AI he can ask.", alt: "A doctor wired up to a glowing brain in a jar" },
+  { img: "lab", tag: "2024", title: "Eli Lilly hired me", text: "A drug giant. They could have asked anyone.", alt: "A scientist shakes Noah's hand at a big lab door" },
+  { img: "tender", tag: "Underdog", title: "I beat an AWS partner", text: "A legal tech start-up had a big job to give. They picked me.", alt: "Noah and a robot win a tug of war against five men in suits" },
+  { img: "blocks", tag: "Partner", title: "Flowise made me a partner", text: "They make a tool for building AI helpers. It opened doors.", alt: "Noah and a robot click giant blocks together" },
+  { img: "stage", tag: "2025", title: "Vercel gave me the mic", text: "A company worth billions. I made the hard bits easy.", alt: "Noah on stage in front of a happy crowd" },
+  { img: "care", tag: "My own", title: "I grew a care home start-up", text: "I don't just build other people's ideas. I back mine.", alt: "Noah waters a cosy house that grows like a plant" },
 ]
 
 export default function About() {
@@ -24,20 +28,22 @@ export default function About() {
       </section>
 
       <section className="plain torn">
-        <p className="lead">I&apos;m Noah. I wasn&apos;t technical. I sold things for years. Then I taught myself to build.</p>
-        <p>100+ builds in 2 years: video games, SaaS, market research, even legal tech.</p>
+        <p className="lead">Got a hard problem? Good. I build the fix. Then I explain it so everyone gets it.</p>
       </section>
 
       <section className="story torn" aria-labelledby="story-title">
         <h2 className="shout" id="story-title">
-          How I got here
+          Hard things I made work
         </h2>
         <ol>
-          {story.map((s) => (
-            <li key={s.when}>
-              <span className="shout when">{s.when}</span>
-              <h3 className="shout">{s.what}</h3>
-              <p>{s.text}</p>
+          {wins.map((w) => (
+            <li key={w.img}>
+              <img src={`/comic/win-${w.img}.webp`} width={900} height={600} alt={w.alt} loading="lazy" />
+              <div>
+                <span className="shout when">{w.tag}</span>
+                <h3 className="shout">{w.title}</h3>
+                <p>{w.text}</p>
+              </div>
             </li>
           ))}
         </ol>
@@ -45,17 +51,17 @@ export default function About() {
 
       <section className="wins torn" aria-labelledby="wins-title">
         <h2 className="shout" id="wins-title">
-          Good days
+          And still going
         </h2>
         <ul>
+          <li>
+            <strong className="shout">100+</strong> builds in 2 years
+          </li>
           <li>
             <strong className="shout">3rd</strong> Cloudflare hackathon
           </li>
           <li>
             <strong className="shout">4th</strong> Anthropic and Lovable hackathon
-          </li>
-          <li>
-            <strong className="shout">1 of 25</strong> invited to the RAION AI forum in Gibraltar
           </li>
         </ul>
         <a className="text-link" href="/work">
@@ -64,8 +70,8 @@ export default function About() {
       </section>
 
       <section className="plain plain-end torn">
-        <h2 className="shout">Stuck? Talk to me</h2>
-        <p>Free 30 minutes. We&apos;ll find your next step.</p>
+        <h2 className="shout">Your turn</h2>
+        <p>What are you stuck on? Free 30 minutes. You leave with your next step.</p>
         <a className="button button-quiet" href={bookingHref}>
           Ask for 30 minutes
         </a>
