@@ -197,8 +197,7 @@ main {
   padding: 44px 16px 52px;
 }
 
-.sides h2,
-.prompts h2 {
+.sides h2 {
   margin-bottom: 18px;
   font-size: 3.2rem;
   text-align: center;
@@ -338,15 +337,362 @@ main {
   background: var(--cream);
 }
 
-.prompts {
-  padding: 44px 20px 60px;
-  background: var(--navy);
+/* Skills */
+.skills {
+  padding: 48px 16px 56px;
+  background: radial-gradient(circle, rgb(255 255 255 / 0.07) 1.3px, transparent 1.6px) 0 0 / 7px 7px, var(--navy);
   color: #fff;
+}
+
+.skills:focus {
+  outline: none;
+}
+
+.skills > * {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+.skills h2 {
+  margin-bottom: 14px;
+  color: var(--yellow);
+  font-size: 3.6rem;
+  text-align: center;
+  transform: rotate(-2deg);
+}
+
+.skills-intro {
+  max-width: 30em;
+  margin-bottom: 30px;
+}
+
+.skill-list {
+  display: grid;
+  gap: 34px;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-width: 480px;
+  width: 100%;
+  margin-inline: auto;
+  border: 5px solid var(--ink);
+  background: #fff;
+  box-shadow: 0 0 0 4px var(--cream);
+  color: var(--ink);
+}
+
+.skill-art {
+  display: flex;
+  justify-content: center;
+  height: 230px;
+  overflow: hidden;
+  border-bottom: 5px solid var(--ink);
+}
+
+.skill-art img {
+  width: auto;
+  height: 265px;
+  margin-top: 14px;
+}
+
+.skill-plan-my-website .skill-art {
+  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 60%, var(--yellow) 0 12deg, #eab11c 12deg 24deg);
+}
+
+.skill-tough-customer .skill-art {
+  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 60%, var(--red) 0 12deg, var(--red-dark) 12deg 24deg);
+}
+
+.skill-find-what-broke .skill-art {
+  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 60%, #2f7a52 0 12deg, var(--green) 12deg 24deg);
+}
+
+.skill-words {
+  padding: 20px 18px 16px;
+}
+
+.skill h3 {
+  margin-bottom: 8px;
+  font-size: 2.3rem;
+}
+
+.copy {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 16px;
+  padding: 8px 16px 6px;
+  border: 4px solid var(--ink);
+  background: var(--ink);
+  color: var(--cream);
+  font: 400 1.7rem/1 var(--font-shout), Impact, sans-serif;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.copy:active {
+  transform: translateY(3px);
+}
+
+.copy-note:not(:empty) {
+  display: block;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+summary {
+  min-height: 48px;
+  padding-block: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skill details {
+  margin-top: 6px;
+}
+
+.skill pre {
+  max-height: 320px;
+  margin: 6px 0 12px;
+  padding: 14px;
+  overflow: auto;
+  overscroll-behavior: auto;
+  background: var(--cream);
+  font: 400 1.05rem/1.5 var(--font-read), Verdana, sans-serif;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.skill details a {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.how {
+  max-width: 480px;
+  margin-top: 30px;
+  padding: 6px 18px;
+  border: 4px solid var(--cream);
+}
+
+.how p {
+  margin-bottom: 14px;
+}
+
+.result {
+  margin-block: 44px 0;
   text-align: center;
 }
 
-.prompts h2 {
+.result .shout {
+  margin-bottom: 14px;
+  font-size: 2.3rem;
+}
+
+.result s {
+  display: block;
+  margin-bottom: 10px;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 6px;
+}
+
+.result strong {
   color: var(--yellow);
+  font-size: 4.2rem;
+  font-weight: 400;
+}
+
+/* The quieter sections share one shape: picture, then words. */
+.stuck,
+.who,
+.stage,
+.follow {
+  display: grid;
+  justify-content: center;
+  padding: 48px 20px 52px;
+  grid-template-columns: minmax(0, 480px);
+  gap: 22px;
+}
+
+.stuck h2,
+.who h2,
+.stage h2,
+.follow h2 {
+  margin-bottom: 14px;
+  font-size: 3rem;
+}
+
+.stuck p,
+.who p,
+.stage p {
+  margin-bottom: 14px;
+}
+
+.button-quiet {
+  margin-block: 22px 26px;
+  background: var(--cream);
+  box-shadow: 0 6px 0 var(--ink);
+  font-size: 1.65rem;
+}
+
+.button-quiet:active {
+  box-shadow: 0 1px 0 var(--ink);
+}
+
+.button-quiet:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 4px;
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.text-link {
+  display: inline-block;
+  padding-block: 12px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.stuck {
+  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 30%, var(--yellow) 0 12deg, #eab11c 12deg 24deg);
+}
+
+.stuck img {
+  width: 250px;
+  margin-inline: auto;
+}
+
+.stuck a {
+  color: var(--ink);
+}
+
+.small {
+  font-size: 1.1rem;
+}
+
+.who {
+  padding-bottom: 44px;
+}
+
+.who-art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  border: 5px solid var(--ink);
+  background: var(--dots), repeating-conic-gradient(from 4deg at 50% 50%, var(--red) 0 12deg, var(--red-dark) 12deg 24deg);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.who-art img {
+  width: 270px;
+  margin-top: 20px;
+}
+
+.stage {
+  background: var(--dots), var(--green);
+  color: #fff;
+}
+
+.stage figure {
+  margin: 0;
+  border: 5px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.stage figcaption {
+  padding: 8px 12px;
+  border-top: 5px solid var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.stage ul {
+  display: grid;
+  margin: 0;
+  padding-left: 1.1em;
+  gap: 8px;
+}
+
+.follow {
+  padding-bottom: 0;
+}
+
+.follow img {
+  width: 280px;
+  margin-inline: auto;
+  order: 2;
+}
+
+.foot {
+  padding: 24px 20px 32px;
+  border-top: 5px solid var(--yellow);
+  background: var(--navy);
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+}
+
+.foot a {
+  padding-block: 12px;
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+.skills :focus-visible,
+.stage :focus-visible,
+.foot :focus-visible {
+  outline-color: var(--yellow);
+}
+
+@media (min-width: 900px) {
+  .skill-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .skills-intro {
+    text-align: center;
+  }
+
+  .stuck,
+  .who,
+  .stage,
+  .follow {
+    align-items: center;
+    padding-block: 72px;
+    grid-template-columns: minmax(0, 440px) minmax(0, 480px);
+    gap: 64px;
+  }
+
+  .stuck h2,
+  .who h2,
+  .stage h2,
+  .follow h2 {
+    font-size: 3.8rem;
+  }
+
+  .follow {
+    padding-bottom: 0;
+  }
+
+  .follow img {
+    align-self: end;
+    order: 0;
+  }
 }
 
 @keyframes slam {

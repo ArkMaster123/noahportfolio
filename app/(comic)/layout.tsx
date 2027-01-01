@@ -13,14 +13,20 @@ const atkinson = Atkinson_Hyperlegible({
 })
 
 const title = "Noah Santoni | Get better stuff from AI"
-const description = "I'm Noah. I'm self-taught. Copy the 3 prompts I used to build a website with AI. Free, no sign-up."
+const description = "I'm Noah. 100+ AI builds in 2 years. Take 3 free skills, or 30 free minutes when you're stuck. No sign-up."
+const shareImage = {
+  url: "/comic/share.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Stop getting boring stuff from AI. Comic Noah, arms folded, next to a bored robot",
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.noahsantoni.com"),
   title,
   description,
-  openGraph: { title, description, type: "website", url: "/" },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { title, description, type: "website", url: "/", images: [shareImage] },
+  twitter: { card: "summary_large_image", title, description, images: [shareImage] },
   icons: { icon: "/icon.svg", apple: "/apple-icon.png" },
 }
 

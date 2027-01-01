@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { mainButton } from "./site"
 
 const sides = [
   {
@@ -57,8 +58,8 @@ export default function PickYourSide() {
             <img {...s.tipImg} alt="" loading="lazy" />
           </div>
           <blockquote>{s.prompt}</blockquote>
-          <a className="button" href="#prompts">
-            Get my 3 prompts
+          <a className="button" href="#skills">
+            {mainButton}
           </a>
         </div>
       ))}
