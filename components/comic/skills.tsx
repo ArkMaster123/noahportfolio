@@ -71,9 +71,9 @@ export default function Skills() {
       </details>
       <figure className="result">
         <p className="shout">
-          <s>689 words</s> <strong>148 words</strong>
+          <s>292 words</s> <strong>135 words</strong>
         </p>
-        <figcaption>One fix on a made-up plumber&apos;s page. It took about 2 minutes.</figcaption>
+        <figcaption>I ran Tough customer on a real procurement company&apos;s home page. Same offer. Less than half the words.</figcaption>
       </figure>
     </section>
   )
